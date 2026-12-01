@@ -76,6 +76,18 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #A8A29E;
         }
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sage-200 selection:text-sage-700">
@@ -248,12 +260,12 @@
     <!-- HAUPT-APP CONTAINER (Sichtbar nach erfolgreicher Anmeldung) -->
     <div id="app-shell" class="hidden min-h-screen flex-col">
 
-    <!-- Top Navigation (Aufgeräumt & klar strukturiert, optimal für Mobilgeräte inkl. nächster Geburtstag) -->
+    <!-- Top Navigation (Kompakt & überlappungsfrei auf Smartphone, Tablet und Desktop) -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
 
             <!-- Links: Logo & App-Titel -->
-            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                 <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sage-600 text-white flex items-center justify-center shadow-xs shrink-0">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M13 16a3 3 0 0 1 2.24 5"/>
@@ -263,18 +275,18 @@
                         <path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/>
                     </svg>
                 </div>
-                <div>
-                    <h1 class="font-display font-bold text-base sm:text-lg text-stone-800 leading-tight whitespace-nowrap">HoppelLog</h1>
+                <div class="min-w-0">
+                    <h1 class="font-display font-bold text-base sm:text-lg text-stone-800 leading-tight truncate">HoppelLog</h1>
                     <p class="hidden xl:block text-[11px] text-stone-500 whitespace-nowrap">Kleintier Gewichtsverwaltung</p>
                 </div>
             </div>
 
-            <!-- Rechts: Zentrale Aktionen -->
-            <div class="flex items-center justify-end gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap ml-auto">
-                <!-- Nächster Geburtstag Badge (Desktop & Tablet direkt in der Hauptleiste) -->
-                <button type="button" id="header-birthday-badge" onclick="handleHeaderBirthdayClick()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100/80 transition cursor-pointer max-w-[230px] lg:max-w-[300px]">
+            <!-- Rechts: Zentrale Aktionen (einzeilig & kompakt auf Mobilgeräten) -->
+            <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+                <!-- Nächster Geburtstag Badge (Handy: nur Kuchen-Icon, Desktop: Kuchen + Text) -->
+                <button type="button" id="header-birthday-badge" onclick="handleHeaderBirthdayClick()" class="hidden items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100/80 transition cursor-pointer shrink-0 sm:max-w-[230px] lg:max-w-[300px]">
                     <i data-lucide="cake" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
-                    <span id="header-birthday-text" class="truncate"></span>
+                    <span id="header-birthday-text" class="hidden sm:inline truncate"></span>
                 </button>
 
                 <!-- Speicherort & Cloud-Sync -->
@@ -300,7 +312,7 @@
                 <div class="h-5 w-px bg-stone-200 mx-0.5 hidden sm:block"></div>
 
                 <!-- Hilfe & Abmelden -->
-                <button type="button" onclick="openQuickStartModal()" title="Schnellstart-Hilfe" class="p-1.5 sm:p-2 rounded-xl text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition shrink-0">
+                <button type="button" onclick="openQuickStartModal()" title="Schnellstart-Hilfe" class="hidden sm:inline-flex p-2 rounded-xl text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition shrink-0">
                     <i data-lucide="help-circle" class="w-4 h-4"></i>
                 </button>
 
@@ -308,12 +320,6 @@
                     <i data-lucide="log-out" class="w-4 h-4"></i>
                 </button>
             </div>
-        </div>
-
-        <!-- Kompakte Smartphone-Unterzeile für nächsten Geburtstag (< 640px, komplett überlappungsfrei) -->
-        <div id="mobile-header-birthday-bar" onclick="handleHeaderBirthdayClick()" class="hidden sm:hidden border-t border-amber-200/70 bg-amber-50/90 px-3 py-1.5 items-center justify-center gap-1.5 text-[11px] font-medium text-amber-900 cursor-pointer active:bg-amber-100">
-            <i data-lucide="cake" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
-            <span id="mobile-header-birthday-text" class="truncate"></span>
         </div>
     </header>
 
@@ -390,7 +396,7 @@
             </div>
         </section>
 
-        <!-- Kleintierprofile Sektion (Aufklappbar + Tierart-Filter, überlappungsfrei auf Mobilgeräten) -->
+        <!-- Kleintierprofile Sektion (Aufklappbar + Tierart-Filter) -->
         <section id="rabbits-section" class="bg-white rounded-2xl border border-stone-200/70 card-shadow overflow-hidden">
             <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <button type="button" onclick="toggleSectionCollapse('rabbits')" class="flex items-center gap-3 text-left min-w-0 flex-1 group">
@@ -484,10 +490,9 @@
                 </form>
             </div>
 
-            <!-- Rechts: Diagramm zur Gewichtsentwicklung (Aufgeräumter Header) -->
+            <!-- Rechts: Diagramm zur Gewichtsentwicklung -->
             <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/70 card-shadow flex flex-col justify-between space-y-4">
                 <div class="space-y-3 border-b border-stone-100 pb-3.5">
-                    <!-- Obere Zeile: Titel & Vollbild-Button -->
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <h2 class="font-display font-bold text-base text-stone-800">Gewichtsentwicklung</h2>
@@ -500,7 +505,6 @@
                         </button>
                     </div>
 
-                    <!-- Untere Zeile: Filter & Zeitraum sauber getrennt -->
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                         <div class="flex flex-wrap items-center gap-2">
                             <select id="chart-species-filter" onchange="handleChartSpeciesFilterChange()" class="rounded-xl border border-stone-200 bg-stone-50/80 px-3 py-1.5 text-xs font-medium text-stone-700 focus:border-sage-500 focus:bg-white focus:outline-none">
@@ -1371,6 +1375,7 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
         let pendingConfirmCallback = null;
         let currentRabbitPhotoDataUrl = null;
         let preferredStorageMode = localStorage.getItem(PREFERRED_MODE_KEY) || 'cloud';
+        let nextBirthdayRabbitId = null;
 
         function normalizeSupabaseUrl(rawUrl) {
             return String(rawUrl || '')
@@ -2253,6 +2258,19 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             }
         }
 
+        function switchToLocalDeviceStorage() {
+            localFileHandle = null;
+            storageMode = isCloudAuthEnabled() ? 'cloud' : 'local';
+            localStorage.setItem(PREFERRED_MODE_KEY, storageMode);
+            updateStorageBadge(storageMode);
+            closeStorageModal();
+            if (isCloudAuthEnabled()) {
+                manualCloudSyncNow();
+            } else {
+                showToast('Lokaler Gerätespeicher aktiv.', 'info');
+            }
+        }
+
         function updateStorageBadge(mode, extraLabel = '') {
             const badge = document.getElementById('storage-status-badge');
             const dot = document.getElementById('status-dot');
@@ -2302,7 +2320,6 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             const enriched = rabbits.map(r => {
                 const [birthYear, monthStr, dayStr] = r.birthdate.split('-').map(Number);
                 let nextDate = new Date(currentYear, monthStr - 1, dayStr);
-                // Falls 29. Feb in einem Nicht-Schaltjahr auf 1. März springt, auf 28. Feb legen
                 if (monthStr === 2 && dayStr === 29 && nextDate.getMonth() !== 1) {
                     nextDate = new Date(currentYear, 1, 28);
                 }
@@ -2340,18 +2357,18 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
         function renderHeaderBirthday() {
             const desktopBadge = document.getElementById('header-birthday-badge');
             const desktopText = document.getElementById('header-birthday-text');
-            const mobileBar = document.getElementById('mobile-header-birthday-bar');
-            const mobileText = document.getElementById('mobile-header-birthday-text');
 
-            if (!desktopBadge || !desktopText || !mobileBar || !mobileText) return;
+            if (!desktopBadge || !desktopText) return;
 
             const info = getNextUpcomingBirthdays();
             if (!info) {
+                nextBirthdayRabbitId = null;
                 desktopBadge.classList.add('hidden');
-                mobileBar.classList.add('hidden');
-                mobileBar.classList.remove('flex');
+                desktopBadge.classList.remove('inline-flex');
                 return;
             }
+
+            nextBirthdayRabbitId = info.entries[0]?.rabbit?.id || null;
 
             const namesList = info.entries.map(e => {
                 const ageSuffix = e.turningAge > 0 ? ` (${e.turningAge} J.)` : '';
@@ -2372,22 +2389,39 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
 
             const fullText = `${namesCombined} • ${whenLabel}`;
             desktopText.textContent = fullText;
-            desktopBadge.title = `Nächster Geburtstag: ${fullText} – Klicken, um Tierprofile anzuzeigen`;
+            desktopBadge.title = `Nächster Geburtstag: ${fullText} – Klicken, um zum Tier zu springen`;
             desktopBadge.classList.remove('hidden');
-
-            mobileText.textContent = `Geburtstag: ${fullText}`;
-            mobileBar.classList.remove('hidden');
-            mobileBar.classList.add('flex');
+            desktopBadge.classList.add('inline-flex');
         }
 
         function handleHeaderBirthdayClick() {
             if (!sectionExpandedState.rabbits) {
                 toggleSectionCollapse('rabbits');
             }
-            const rabbitsSec = document.getElementById('rabbits-section');
-            if (rabbitsSec) {
-                rabbitsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const speciesFilterEl = document.getElementById('rabbits-species-filter');
+            if (speciesFilterEl && speciesFilterEl.value !== 'all') {
+                speciesFilterEl.value = 'all';
+                renderRabbitsGrid();
+                if (window.lucide) lucide.createIcons();
             }
+
+            setTimeout(() => {
+                const targetCard = nextBirthdayRabbitId
+                    ? document.getElementById(`rabbit-card-${nextBirthdayRabbitId}`)
+                    : null;
+                if (targetCard) {
+                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    targetCard.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50/40');
+                    setTimeout(() => {
+                        targetCard.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50/40');
+                    }, 2200);
+                } else {
+                    const rabbitsSec = document.getElementById('rabbits-section');
+                    if (rabbitsSec) {
+                        rabbitsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            }, 60);
         }
 
         /**
@@ -2563,307 +2597,775 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
         }
 
         function getAllAvailableSpecies() {
-            let savedCustom = [];
+            let custom = [];
             try {
-                savedCustom = JSON.parse(localStorage.getItem(CUSTOM_SPECIES_KEY) || '[]');
-                if (!Array.isArray(savedCustom)) savedCustom = [];
+                custom = JSON.parse(localStorage.getItem(CUSTOM_SPECIES_KEY) || '[]') || [];
             } catch (e) {
-                savedCustom = [];
+                custom = [];
             }
             const usedInAnimals = (appData.rabbits || []).map(r => r.species).filter(Boolean);
-            return [...new Set([...DEFAULT_SPECIES_LIST, ...savedCustom, ...usedInAnimals])];
+            return [...new Set([...DEFAULT_SPECIES_LIST, ...custom, ...usedInAnimals])];
         }
 
-        function saveCustomSpecies(speciesName) {
-            const trimmed = String(speciesName || '').trim();
-            if (!trimmed) return;
-            let savedCustom = [];
-            try {
-                savedCustom = JSON.parse(localStorage.getItem(CUSTOM_SPECIES_KEY) || '[]');
-                if (!Array.isArray(savedCustom)) savedCustom = [];
-            } catch (e) {
-                savedCustom = [];
-            }
-            if (!savedCustom.some(s => s.toLowerCase() === trimmed.toLowerCase()) &&
-                !DEFAULT_SPECIES_LIST.some(s => s.toLowerCase() === trimmed.toLowerCase())) {
-                savedCustom.push(trimmed);
-                localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(savedCustom));
-            }
-        }
-
-        function populateRabbitSpeciesDropdown(selectedSpecies = 'Kaninchen') {
-            const select = document.getElementById('rabbit-species');
-            const customWrapper = document.getElementById('custom-species-wrapper');
-            const customInput = document.getElementById('rabbit-custom-species');
-            if (!select) return;
-
+        function syncSpeciesDropdownOptions() {
             const allSpecies = getAllAvailableSpecies();
-            select.innerHTML = allSpecies.map(sp => `<option value="${escapeHtml(sp)}">${escapeHtml(sp)}</option>`).join('') +
-                '<option value="__custom__">+ Eigene Tierart anlegen...</option>';
+            const rabbitSpeciesSel = document.getElementById('rabbit-species');
+            if (rabbitSpeciesSel) {
+                const prev = rabbitSpeciesSel.value;
+                rabbitSpeciesSel.innerHTML = allSpecies.map(sp =>
+                    `<option value="${escapeHtml(sp)}">${escapeHtml(sp)}</option>`
+                ).join('') + '<option value="__custom__">+ Eigene Tierart anlegen...</option>';
+                if (allSpecies.includes(prev)) {
+                    rabbitSpeciesSel.value = prev;
+                }
+            }
 
-            if (selectedSpecies && allSpecies.includes(selectedSpecies)) {
-                select.value = selectedSpecies;
-                if (customWrapper) customWrapper.classList.add('hidden');
-                if (customInput) customInput.required = false;
-            } else if (selectedSpecies) {
-                saveCustomSpecies(selectedSpecies);
-                populateRabbitSpeciesDropdown(selectedSpecies);
-            } else {
-                select.value = 'Kaninchen';
-                if (customWrapper) customWrapper.classList.add('hidden');
-                if (customInput) customInput.required = false;
+            const usedSpecies = [...new Set((appData.rabbits || []).map(r => r.species || 'Kaninchen'))].sort((a, b) => a.localeCompare(b, 'de'));
+            ['rabbits-species-filter', 'chart-species-filter', 'history-species-filter'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const prevVal = el.value || 'all';
+                el.innerHTML = '<option value="all">Alle Tierarten</option>' +
+                    usedSpecies.map(sp => `<option value="${escapeHtml(sp)}">${escapeHtml(sp)}</option>`).join('');
+                el.value = (prevVal === 'all' || usedSpecies.includes(prevVal)) ? prevVal : 'all';
+            });
+
+            const fsSpecies = document.getElementById('fs-chart-species-filter');
+            const mainSpecies = document.getElementById('chart-species-filter');
+            if (fsSpecies && mainSpecies) {
+                fsSpecies.innerHTML = mainSpecies.innerHTML;
+                fsSpecies.value = mainSpecies.value;
             }
         }
 
         function handleSpeciesSelectChange() {
-            const select = document.getElementById('rabbit-species');
-            const customWrapper = document.getElementById('custom-species-wrapper');
-            const customInput = document.getElementById('rabbit-custom-species');
-            if (!select || !customWrapper || !customInput) return;
+            const sel = document.getElementById('rabbit-species');
+            const wrapper = document.getElementById('custom-species-wrapper');
+            const input = document.getElementById('rabbit-custom-species');
+            if (!sel || !wrapper) return;
 
-            if (select.value === '__custom__') {
-                customWrapper.classList.remove('hidden');
-                customInput.required = true;
-                customInput.focus();
+            if (sel.value === '__custom__') {
+                wrapper.classList.remove('hidden');
+                if (input) input.focus();
             } else {
-                customWrapper.classList.add('hidden');
-                customInput.required = false;
-                customInput.value = '';
+                wrapper.classList.add('hidden');
             }
         }
 
         function renderRabbitsGrid() {
+            syncSpeciesDropdownOptions();
             const grid = document.getElementById('rabbits-grid');
-            const speciesFilterEl = document.getElementById('rabbits-species-filter');
-            const selectedSpecies = speciesFilterEl ? speciesFilterEl.value : 'all';
+            const speciesFilter = document.getElementById('rabbits-species-filter')?.value || 'all';
             const allRabbits = appData.rabbits || [];
-            const rabbits = allRabbits.filter(r =>
-                selectedSpecies === 'all' || (r.species || 'Kaninchen') === selectedSpecies
-            );
 
-            if (rabbits.length === 0) {
+            if (allRabbits.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-8 border border-dashed border-stone-300 text-center space-y-2">
-                        <p class="text-sm font-semibold text-stone-700">${allRabbits.length === 0 ? 'Noch keine Kleintiere angelegt' : 'Keine Tiere für diese Tierart gefunden'}</p>
-                        <p class="text-xs text-stone-500">${allRabbits.length === 0 ? 'Klicke oben rechts auf „Neues Tier“, um dein erstes Tierprofil anzulegen.' : 'Wähle oben eine andere Tierart oder „Alle Tierarten“ aus.'}</p>
+                    <div class="col-span-full bg-white rounded-2xl p-8 border border-dashed border-stone-300 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="plus" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-stone-700">Noch kein Tier angelegt</p>
+                        <p class="text-xs text-stone-500 max-w-md mx-auto">Lege dein erstes Kleintier an, um mit der Gewichtsdokumentation zu starten.</p>
+                        <button type="button" onclick="openRabbitModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-sage-600 text-white hover:bg-sage-700 transition">
+                            Erstes Tier anlegen
+                        </button>
                     </div>
                 `;
                 return;
             }
 
-            grid.innerHTML = rabbits.map(rabbit => {
+            const filteredRabbits = speciesFilter === 'all'
+                ? allRabbits
+                : allRabbits.filter(r => (r.species || 'Kaninchen') === speciesFilter);
+
+            if (filteredRabbits.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl p-6 border border-dashed border-stone-200 text-center text-xs text-stone-500">
+                        Keine Tiere der Tierart „${escapeHtml(speciesFilter)}“ gefunden.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredRabbits.map(rabbit => {
                 const rWeights = (appData.weights || [])
                     .filter(w => w.rabbitId === rabbit.id)
                     .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
                 const latest = rWeights[0];
-                const prev = rWeights[1];
-                let diffBadge = '';
-                if (latest && prev) {
-                    const diff = latest.weightGrams - prev.weightGrams;
+                const previous = rWeights[1];
+
+                let diffHtml = '<span class="text-xs text-stone-400">Erste Messung ausstehend</span>';
+                if (latest && previous) {
+                    const diff = latest.weightGrams - previous.weightGrams;
                     if (diff > 0) {
-                        diffBadge = `<span class="inline-flex items-center gap-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">+${diff} g</span>`;
+                        diffHtml = `<span class="inline-flex items-center gap-0.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">+${diff} g</span>`;
                     } else if (diff < 0) {
-                        diffBadge = `<span class="inline-flex items-center gap-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">${diff} g</span>`;
+                        diffHtml = `<span class="inline-flex items-center gap-0.5 text-xs font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">${diff} g</span>`;
                     } else {
-                        diffBadge = `<span class="inline-flex items-center gap-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">±0 g</span>`;
+                        diffHtml = `<span class="inline-flex items-center gap-0.5 text-xs font-semibold text-stone-600 bg-stone-100 px-2 py-0.5 rounded-full">±0 g</span>`;
                     }
+                } else if (latest) {
+                    diffHtml = `<span class="text-xs text-stone-400">1 Messung</span>`;
                 }
 
                 let targetProgressHtml = '';
                 if (latest && rabbit.targetWeight) {
                     const pct = Math.min(100, Math.max(5, Math.round((latest.weightGrams / rabbit.targetWeight) * 100)));
-                    const deltaTarget = latest.weightGrams - rabbit.targetWeight;
-                    const deltaSign = deltaTarget > 0 ? '+' : '';
                     targetProgressHtml = `
-                        <div class="space-y-1 pt-1">
-                            <div class="flex justify-between text-[11px] text-stone-500">
-                                <span>Ziel: ${rabbit.targetWeight} g</span>
-                                <span class="font-medium">${deltaSign}${deltaTarget} g</span>
+                        <div class="mt-3 pt-2.5 border-t border-stone-100">
+                            <div class="flex justify-between text-[11px] text-stone-500 mb-1">
+                                <span>Zielgewicht: ${rabbit.targetWeight} g</span>
+                                <span class="font-semibold">${pct}%</span>
                             </div>
                             <div class="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
-                                <div class="h-full rounded-full transition-all" style="width: ${pct}%; background-color: ${rabbit.color || '#5C8364'}"></div>
+                                <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${rabbit.color || '#5C8364'}"></div>
                             </div>
                         </div>
                     `;
                 }
 
-                const avatarHtml = rabbit.photoDataUrl
-                    ? `<img src="${rabbit.photoDataUrl}" alt="${escapeHtml(rabbit.name)}" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 shrink-0">`
-                    : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-display font-bold text-lg shrink-0" style="background-color: ${rabbit.color || '#5C8364'}">${escapeHtml(rabbit.name.charAt(0).toUpperCase())}</div>`;
+                const ageText = rabbit.birthdate ? calculateAge(rabbit.birthdate) : '';
+                const bdayFormatted = rabbit.birthdate ? `Geb. ${formatDateOnly(rabbit.birthdate)}` : '';
+                const metaParts = [rabbit.species || 'Kaninchen', rabbit.breed, rabbit.gender, ageText, bdayFormatted].filter(Boolean);
 
-                const ageText = rabbit.birthdate ? calculateAgeLabel(rabbit.birthdate) : '';
-                const bdayBadge = rabbit.birthdate ? `Geb. ${formatDateOnly(rabbit.birthdate)}` : '';
-                const metaParts = [rabbit.species || 'Kaninchen', rabbit.breed, rabbit.gender, ageText, bdayBadge].filter(Boolean);
+                const avatarHtml = rabbit.photoDataUrl
+                    ? `<img src="${rabbit.photoDataUrl}" alt="${escapeHtml(rabbit.name)}" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 shrink-0 shadow-2xs">`
+                    : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-display font-bold text-lg shrink-0 shadow-2xs" style="background-color: ${rabbit.color || '#5C8364'}">${escapeHtml(rabbit.name.charAt(0).toUpperCase())}</div>`;
 
                 return `
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/70 card-shadow flex flex-col justify-between space-y-3 hover:border-stone-300 transition min-w-0">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-                                ${avatarHtml}
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-1.5 min-w-0">
-                                        <h3 class="font-display font-bold text-sm sm:text-base text-stone-800 truncate">${escapeHtml(rabbit.name)}</h3>
-                                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${rabbit.color || '#5C8364'}"></span>
+                    <div id="rabbit-card-${rabbit.id}" class="bg-white rounded-2xl p-5 border border-stone-200/70 card-shadow hover:border-stone-300 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    ${avatarHtml}
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${rabbit.color || '#5C8364'}"></span>
+                                            <h3 class="font-display font-bold text-base text-stone-800 truncate">${escapeHtml(rabbit.name)}</h3>
+                                        </div>
+                                        <p class="text-xs text-stone-500 truncate mt-0.5">${metaParts.length > 0 ? escapeHtml(metaParts.join(' • ')) : 'Kleintier'}</p>
                                     </div>
-                                    <p class="text-xs text-stone-500 truncate">${escapeHtml(metaParts.join(' • '))}</p>
+                                </div>
+
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" onclick="quickSelectRabbit('${rabbit.id}')" title="Jetzt wiegen" class="p-1.5 rounded-lg text-stone-400 hover:text-terracotta-600 hover:bg-terracotta-50 transition">
+                                        <i data-lucide="scale" class="w-4 h-4"></i>
+                                    </button>
+                                    <button type="button" onclick="openRabbitModal('${rabbit.id}')" title="Profil bearbeiten" class="p-1.5 rounded-lg text-stone-400 hover:text-sage-700 hover:bg-sage-50 transition">
+                                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                                    </button>
+                                    <button type="button" onclick="confirmDeleteRabbit('${rabbit.id}')" title="Tier löschen" class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
                                 </div>
                             </div>
 
-                            <div class="flex items-center gap-0.5 sm:gap-1 shrink-0">
-                                <button type="button" onclick="quickSelectForWeighing('${rabbit.id}')" title="Jetzt wiegen" class="p-1.5 rounded-lg text-terracotta-600 hover:bg-terracotta-50 transition">
-                                    <i data-lucide="scale" class="w-4 h-4"></i>
-                                </button>
-                                <button type="button" onclick="openRabbitModal('${rabbit.id}')" title="Profil bearbeiten" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100 transition">
-                                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                                </button>
-                                <button type="button" onclick="confirmDeleteRabbit('${rabbit.id}')" title="Tier löschen" class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
+                            <div class="mt-4 flex items-baseline justify-between">
+                                <div>
+                                    <span class="font-display font-extrabold text-2xl text-stone-800">${latest ? latest.weightGrams : '–'}</span>
+                                    <span class="text-xs font-semibold text-stone-400 ml-0.5">${latest ? 'g' : ''}</span>
+                                </div>
+                                ${diffHtml}
                             </div>
+
+                            ${latest ? `<p class="text-[11px] text-stone-400 mt-1">Stand: ${formatDateTime(latest.timestamp)}</p>` : ''}
+                            ${rabbit.notes ? `<p class="text-xs text-stone-500 bg-stone-50 rounded-xl p-2.5 mt-3 border border-stone-100 line-clamp-2">${escapeHtml(rabbit.notes)}</p>` : ''}
                         </div>
 
-                        <div class="pt-2 border-t border-stone-100 space-y-2">
-                            <div class="flex flex-wrap items-baseline justify-between gap-2">
-                                <div class="min-w-0">
-                                    <span class="font-display font-extrabold text-lg sm:text-xl text-stone-800">${latest ? `${latest.weightGrams} g` : '– g'}</span>
-                                    <span class="text-[11px] text-stone-400 ml-1.5">${latest ? formatDateShort(latest.timestamp) : 'Keine Messung'}</span>
-                                </div>
-                                ${diffBadge}
-                            </div>
-                            ${targetProgressHtml}
-                        </div>
+                        ${targetProgressHtml}
                     </div>
                 `;
             }).join('');
         }
 
         function populateRabbitSelects() {
-            const rabbits = appData.rabbits || [];
-            const speciesList = [...new Set(rabbits.map(r => r.species || 'Kaninchen'))];
-
+            const rabbits = [...(appData.rabbits || [])].sort((a, b) => a.name.localeCompare(b.name, 'de'));
             const weightSelect = document.getElementById('weight-rabbit-select');
-            const prevWeightVal = weightSelect.value;
-            if (rabbits.length === 0) {
-                weightSelect.innerHTML = '<option value="">Bitte zuerst ein Tier anlegen</option>';
-            } else {
-                weightSelect.innerHTML = rabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)} (${escapeHtml(r.species || 'Kaninchen')})</option>`).join('');
-                if (rabbits.some(r => r.id === prevWeightVal)) weightSelect.value = prevWeightVal;
+            const chartFilter = document.getElementById('chart-rabbit-filter');
+            const historyFilter = document.getElementById('history-rabbit-filter');
+            const healthModalSelect = document.getElementById('health-rabbit-select');
+            const healthFilter = document.getElementById('health-rabbit-filter');
+            const reportSelect = document.getElementById('report-rabbit-select');
+
+            const prevWeightVal = weightSelect ? weightSelect.value : '';
+            const prevChartVal = chartFilter ? chartFilter.value : 'all';
+            const prevHistoryVal = historyFilter ? historyFilter.value : 'all';
+            const prevHealthFilterVal = healthFilter ? healthFilter.value : 'all';
+
+            if (weightSelect) {
+                weightSelect.innerHTML = rabbits.length > 0
+                    ? rabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)} (${escapeHtml(r.species || 'Kaninchen')})</option>`).join('')
+                    : '<option value="" disabled selected>Bitte zuerst ein Tier anlegen</option>';
+                if (prevWeightVal && rabbits.some(r => r.id === prevWeightVal)) {
+                    weightSelect.value = prevWeightVal;
+                }
             }
 
-            ['rabbits-species-filter', 'chart-species-filter', 'history-species-filter', 'fs-chart-species-filter'].forEach(id => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                const prev = el.value;
-                el.innerHTML = '<option value="all">Alle Tierarten</option>' +
-                    speciesList.map(sp => `<option value="${escapeHtml(sp)}">${escapeHtml(sp)}</option>`).join('');
-                if (speciesList.includes(prev)) el.value = prev;
+            [healthModalSelect, reportSelect].forEach(sel => {
+                if (!sel) return;
+                const old = sel.value;
+                sel.innerHTML = rabbits.length > 0
+                    ? rabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)} (${escapeHtml(r.species || 'Kaninchen')})</option>`).join('')
+                    : '<option value="" disabled selected>Kein Tier vorhanden</option>';
+                if (old && rabbits.some(r => r.id === old)) sel.value = old;
             });
 
-            updateFilteredRabbitDropdown('chart-species-filter', 'chart-rabbit-filter', 'Alle Tiere (Vergleich)');
-            updateFilteredRabbitDropdown('fs-chart-species-filter', 'fs-chart-rabbit-filter', 'Alle Tiere (Vergleich)');
-            updateFilteredRabbitDropdown('history-species-filter', 'history-rabbit-filter', 'Alle Tiere anzeigen');
-
-            const healthFilter = document.getElementById('health-rabbit-filter');
-            const prevHealth = healthFilter.value;
-            healthFilter.innerHTML = '<option value="all">Alle Tiere</option>' +
-                rabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
-            if (rabbits.some(r => r.id === prevHealth)) healthFilter.value = prevHealth;
-
-            const healthModalSelect = document.getElementById('health-rabbit-select');
-            if (healthModalSelect) {
-                healthModalSelect.innerHTML = rabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
+            const chartSpecies = document.getElementById('chart-species-filter')?.value || 'all';
+            const chartRabbits = chartSpecies === 'all' ? rabbits : rabbits.filter(r => (r.species || 'Kaninchen') === chartSpecies);
+            if (chartFilter) {
+                chartFilter.innerHTML = '<option value="all">Alle Tiere (Vergleich)</option>' +
+                    chartRabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
+                chartFilter.value = (prevChartVal === 'all' || chartRabbits.some(r => r.id === prevChartVal)) ? prevChartVal : 'all';
             }
 
-            const reportSelect = document.getElementById('report-rabbit-select');
-            if (reportSelect) {
-                const prevRep = reportSelect.value;
-                reportSelect.innerHTML = rabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)} (${escapeHtml(r.species || 'Kaninchen')})</option>`).join('');
-                if (rabbits.some(r => r.id === prevRep)) reportSelect.value = prevRep;
+            const fsChartFilter = document.getElementById('fs-chart-rabbit-filter');
+            if (fsChartFilter && chartFilter) {
+                fsChartFilter.innerHTML = chartFilter.innerHTML;
+                fsChartFilter.value = chartFilter.value;
             }
-        }
 
-        function updateFilteredRabbitDropdown(speciesSelectId, rabbitSelectId, allLabel) {
-            const speciesEl = document.getElementById(speciesSelectId);
-            const rabbitEl = document.getElementById(rabbitSelectId);
-            if (!speciesEl || !rabbitEl) return;
+            const historySpecies = document.getElementById('history-species-filter')?.value || 'all';
+            const historyRabbits = historySpecies === 'all' ? rabbits : rabbits.filter(r => (r.species || 'Kaninchen') === historySpecies);
+            if (historyFilter) {
+                historyFilter.innerHTML = '<option value="all">Alle Tiere anzeigen</option>' +
+                    historyRabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
+                historyFilter.value = (prevHistoryVal === 'all' || historyRabbits.some(r => r.id === prevHistoryVal)) ? prevHistoryVal : 'all';
+            }
 
-            const selectedSpecies = speciesEl.value;
-            const prevRabbit = rabbitEl.value;
-            const filteredRabbits = (appData.rabbits || []).filter(r =>
-                selectedSpecies === 'all' || (r.species || 'Kaninchen') === selectedSpecies
-            );
-
-            rabbitEl.innerHTML = `<option value="all">${allLabel}</option>` +
-                filteredRabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
-
-            if (filteredRabbits.some(r => r.id === prevRabbit)) {
-                rabbitEl.value = prevRabbit;
-            } else {
-                rabbitEl.value = 'all';
+            if (healthFilter) {
+                healthFilter.innerHTML = '<option value="all">Alle Tiere</option>' +
+                    rabbits.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
+                healthFilter.value = (prevHealthFilterVal === 'all' || rabbits.some(r => r.id === prevHealthFilterVal)) ? prevHealthFilterVal : 'all';
             }
         }
 
         function handleChartSpeciesFilterChange() {
-            updateFilteredRabbitDropdown('chart-species-filter', 'chart-rabbit-filter', 'Alle Tiere (Vergleich)');
-            const fsSp = document.getElementById('fs-chart-species-filter');
-            if (fsSp) {
-                fsSp.value = document.getElementById('chart-species-filter').value;
-                updateFilteredRabbitDropdown('fs-chart-species-filter', 'fs-chart-rabbit-filter', 'Alle Tiere (Vergleich)');
-            }
+            populateRabbitSelects();
             renderChart();
         }
 
         function handleHistorySpeciesFilterChange() {
-            updateFilteredRabbitDropdown('history-species-filter', 'history-rabbit-filter', 'Alle Tiere anzeigen');
+            populateRabbitSelects();
             renderHistoryTable();
         }
 
+        function quickSelectRabbit(rabbitId) {
+            const select = document.getElementById('weight-rabbit-select');
+            select.value = rabbitId;
+            const input = document.getElementById('weight-grams');
+            input.focus();
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
         /**
-         * Tier-Modal (Neu & Bearbeiten)
+         * Diagramm (Chart.js) – sowohl für Hauptansicht als auch für Vollbild
          */
+        function setChartRange(range) {
+            currentChartRange = range;
+            ['#chart-range-buttons button', '#fs-chart-range-buttons button'].forEach(selector => {
+                document.querySelectorAll(selector).forEach(btn => {
+                    if (btn.dataset.range === range) {
+                        btn.className = 'px-2.5 py-1 rounded-lg transition bg-white text-stone-900 shadow-xs';
+                    } else {
+                        btn.className = 'px-2.5 py-1 rounded-lg transition text-stone-600 hover:text-stone-900';
+                    }
+                });
+            });
+            renderChart();
+        }
+
+        function buildChartConfig(isFullscreen = false) {
+            const speciesFilter = document.getElementById('chart-species-filter')?.value || 'all';
+            const filterRabbitId = document.getElementById('chart-rabbit-filter')?.value || 'all';
+            const now = Date.now();
+            const cutoffMs = currentChartRange === 'all'
+                ? 0
+                : now - (parseInt(currentChartRange, 10) * 24 * 60 * 60 * 1000);
+
+            let filteredRabbits = filterRabbitId === 'all'
+                ? (appData.rabbits || [])
+                : (appData.rabbits || []).filter(r => r.id === filterRabbitId);
+
+            if (speciesFilter !== 'all') {
+                filteredRabbits = filteredRabbits.filter(r => (r.species || 'Kaninchen') === speciesFilter);
+            }
+
+            const datasets = [];
+            let showTargetHint = false;
+
+            filteredRabbits.forEach(rabbit => {
+                const points = (appData.weights || [])
+                    .filter(w => w.rabbitId === rabbit.id && new Date(w.timestamp).getTime() >= cutoffMs)
+                    .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
+                    .map(w => ({
+                        x: new Date(w.timestamp).getTime(),
+                        y: w.weightGrams,
+                        note: w.note || ''
+                    }));
+
+                if (points.length > 0) {
+                    const color = rabbit.color || '#5C8364';
+                    datasets.push({
+                        label: rabbit.name,
+                        data: points,
+                        borderColor: color,
+                        backgroundColor: color + '22',
+                        pointBackgroundColor: color,
+                        pointBorderColor: '#FFFFFF',
+                        pointBorderWidth: 2,
+                        pointRadius: isFullscreen ? 6 : 5,
+                        pointHoverRadius: isFullscreen ? 8 : 7,
+                        borderWidth: isFullscreen ? 3 : 2.5,
+                        tension: 0.25,
+                        fill: filteredRabbits.length === 1
+                    });
+
+                    if (filteredRabbits.length === 1 && rabbit.targetWeight && points.length >= 1) {
+                        showTargetHint = true;
+                        const minX = points[0].x;
+                        const maxX = points[points.length - 1].x;
+                        datasets.push({
+                            label: `Zielgewicht (${rabbit.targetWeight} g)`,
+                            data: [
+                                { x: minX, y: rabbit.targetWeight, note: 'Zielgewicht' },
+                                { x: maxX === minX ? minX + 86400000 : maxX, y: rabbit.targetWeight, note: 'Zielgewicht' }
+                            ],
+                            borderColor: color,
+                            borderDash: [6, 6],
+                            borderWidth: 1.5,
+                            pointRadius: 0,
+                            fill: false
+                        });
+                    }
+                }
+            });
+
+            return {
+                datasets,
+                showTargetHint,
+                chartConfig: {
+                    type: 'line',
+                    data: { datasets },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'nearest',
+                            axis: 'x',
+                            intersect: false
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    usePointStyle: true,
+                                    boxWidth: 8,
+                                    padding: isFullscreen ? 20 : 16,
+                                    font: { family: 'Inter', size: isFullscreen ? 13 : 12, weight: '600' },
+                                    color: '#44403C'
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: '#1C1917',
+                                titleFont: { family: 'Inter', size: 12, weight: '600' },
+                                bodyFont: { family: 'Inter', size: 13 },
+                                padding: 12,
+                                cornerRadius: 12,
+                                callbacks: {
+                                    title: (items) => {
+                                        if (!items.length) return '';
+                                        return formatDateTime(new Date(items[0].parsed.x).toISOString());
+                                    },
+                                    label: (ctx) => {
+                                        const raw = ctx.raw;
+                                        let line = `${ctx.dataset.label}: ${ctx.parsed.y} g`;
+                                        if (raw && raw.note && raw.note !== 'Zielgewicht') {
+                                            line += ` (${raw.note})`;
+                                        }
+                                        return line;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                type: 'time',
+                                time: {
+                                    tooltipFormat: 'dd.MM.yyyy HH:mm',
+                                    displayFormats: {
+                                        day: 'dd.MM.',
+                                        week: 'dd.MM.',
+                                        month: 'MMM yy'
+                                    }
+                                },
+                                grid: { display: false },
+                                ticks: {
+                                    font: { family: 'Inter', size: isFullscreen ? 12 : 11 },
+                                    color: '#78716C',
+                                    maxRotation: 0
+                                }
+                            },
+                            y: {
+                                beginAtZero: false,
+                                grace: '10%',
+                                grid: { color: '#F5F5F4' },
+                                ticks: {
+                                    font: { family: 'Inter', size: isFullscreen ? 12 : 11 },
+                                    color: '#78716C',
+                                    callback: (val) => `${val} g`
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+        }
+
+        function renderChart() {
+            const canvas = document.getElementById('weightChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const { showTargetHint, chartConfig } = buildChartConfig(false);
+            const hintEl = document.getElementById('chart-target-hint');
+            if (hintEl) hintEl.classList.toggle('hidden', !showTargetHint);
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            chartInstance = new Chart(ctx, chartConfig);
+
+            const fsModal = document.getElementById('chart-fullscreen-modal');
+            if (fsModal && !fsModal.classList.contains('hidden')) {
+                renderFullscreenChart();
+            }
+        }
+
+        function renderFullscreenChart() {
+            const fsCanvas = document.getElementById('fullscreenWeightChart');
+            if (!fsCanvas) return;
+            const fsCtx = fsCanvas.getContext('2d');
+            const { showTargetHint, chartConfig } = buildChartConfig(true);
+
+            const fsHint = document.getElementById('fs-chart-target-hint');
+            if (fsHint) fsHint.classList.toggle('hidden', !showTargetHint);
+
+            if (fullscreenChartInstance) {
+                fullscreenChartInstance.destroy();
+            }
+            fullscreenChartInstance = new Chart(fsCtx, chartConfig);
+        }
+
+        function openChartFullscreenModal() {
+            const modal = document.getElementById('chart-fullscreen-modal');
+            if (!modal) return;
+            populateRabbitSelects();
+            setChartRange(currentChartRange);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderFullscreenChart();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeChartFullscreenModal() {
+            const modal = document.getElementById('chart-fullscreen-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (fullscreenChartInstance) {
+                fullscreenChartInstance.destroy();
+                fullscreenChartInstance = null;
+            }
+        }
+
+        function syncFullscreenChartFilters(changedType) {
+            const mainSpecies = document.getElementById('chart-species-filter');
+            const fsSpecies = document.getElementById('fs-chart-species-filter');
+            const mainRabbit = document.getElementById('chart-rabbit-filter');
+            const fsRabbit = document.getElementById('fs-chart-rabbit-filter');
+
+            if (changedType === 'species' && mainSpecies && fsSpecies) {
+                mainSpecies.value = fsSpecies.value;
+                populateRabbitSelects();
+                renderChart();
+            } else if (changedType === 'rabbit' && mainRabbit && fsRabbit) {
+                mainRabbit.value = fsRabbit.value;
+                renderChart();
+            }
+        }
+
+        /**
+         * Gewichtshistorie Tabelle
+         */
+        function renderHistoryTable() {
+            const tbody = document.getElementById('history-table-body');
+            const emptyState = document.getElementById('history-empty-state');
+            const speciesFilter = document.getElementById('history-species-filter')?.value || 'all';
+            const filterId = document.getElementById('history-rabbit-filter')?.value || 'all';
+
+            const sortedAll = [...(appData.weights || [])].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+            const diffMap = {};
+            const lastByRabbit = {};
+
+            sortedAll.forEach(w => {
+                if (lastByRabbit[w.rabbitId] !== undefined) {
+                    diffMap[w.id] = w.weightGrams - lastByRabbit[w.rabbitId];
+                } else {
+                    diffMap[w.id] = null;
+                }
+                lastByRabbit[w.rabbitId] = w.weightGrams;
+            });
+
+            const displayed = sortedAll
+                .filter(w => {
+                    if (filterId !== 'all' && w.rabbitId !== filterId) return false;
+                    if (speciesFilter !== 'all') {
+                        const r = (appData.rabbits || []).find(item => item.id === w.rabbitId);
+                        if (!r || (r.species || 'Kaninchen') !== speciesFilter) return false;
+                    }
+                    return true;
+                })
+                .reverse();
+
+            if (displayed.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = displayed.map(entry => {
+                const rabbit = (appData.rabbits || []).find(r => r.id === entry.rabbitId);
+                const rabbitName = rabbit ? rabbit.name : 'Unbekanntes Tier';
+                const rabbitColor = rabbit ? rabbit.color : '#A8A29E';
+                const diff = diffMap[entry.id];
+
+                let diffCell = '<span class="text-xs text-stone-400">Startwert</span>';
+                if (diff !== null && diff !== undefined) {
+                    if (diff > 0) {
+                        diffCell = `<span class="inline-flex items-center text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">+${diff} g</span>`;
+                    } else if (diff < 0) {
+                        diffCell = `<span class="inline-flex items-center text-xs font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md">${diff} g</span>`;
+                    } else {
+                        diffCell = `<span class="inline-flex items-center text-xs font-semibold text-stone-600 bg-stone-100 px-2 py-0.5 rounded-md">±0 g</span>`;
+                    }
+                }
+
+                return `
+                    <tr class="hover:bg-stone-50/80 transition">
+                        <td class="py-3.5 px-4 sm:px-6 text-xs sm:text-sm text-stone-600 whitespace-nowrap font-medium">${formatDateTime(entry.timestamp)}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-2 font-semibold text-stone-800 text-xs sm:text-sm">
+                                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${rabbitColor}"></span>
+                                ${escapeHtml(rabbitName)}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 font-display font-bold text-stone-800 whitespace-nowrap">${entry.weightGrams} g</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">${diffCell}</td>
+                        <td class="py-3.5 px-4 text-xs sm:text-sm text-stone-500 max-w-xs truncate">${escapeHtml(entry.note || '–')}</td>
+                        <td class="py-3.5 px-4 sm:px-6 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                <button type="button" onclick="editWeightEntry('${entry.id}')" title="Bearbeiten" class="p-1.5 rounded-lg text-stone-400 hover:text-sage-700 hover:bg-sage-50 transition">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="confirmDeleteWeight('${entry.id}')" title="Löschen" class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Formular-Handler: Gewicht hinzufügen / bearbeiten
+         */
+        async function handleWeightSubmit(event) {
+            event.preventDefault();
+            const editId = document.getElementById('edit-weight-id').value;
+            const rabbitId = document.getElementById('weight-rabbit-select').value;
+            const grams = parseInt(document.getElementById('weight-grams').value, 10);
+            const dateVal = document.getElementById('weight-datetime').value;
+            const note = document.getElementById('weight-note').value.trim();
+
+            if (!rabbitId || isNaN(grams) || grams <= 0 || !dateVal) {
+                showToast('Bitte fülle alle Pflichtfelder korrekt aus.', 'error');
+                return;
+            }
+
+            const isoTimestamp = new Date(dateVal).toISOString();
+
+            if (editId) {
+                const idx = appData.weights.findIndex(w => w.id === editId);
+                if (idx !== -1) {
+                    appData.weights[idx] = {
+                        ...appData.weights[idx],
+                        rabbitId,
+                        weightGrams: grams,
+                        timestamp: isoTimestamp,
+                        note
+                    };
+                }
+                showToast('Gewichtseintrag aktualisiert.', 'success');
+            } else {
+                appData.weights.push({
+                    id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    rabbitId,
+                    weightGrams: grams,
+                    timestamp: isoTimestamp,
+                    note
+                });
+                const r = appData.rabbits.find(x => x.id === rabbitId);
+                showToast(`${grams} g für ${r ? r.name : 'Tier'} gespeichert.`, 'success');
+            }
+
+            resetWeightForm(false);
+            await saveData();
+            renderAll();
+        }
+
+        function editWeightEntry(weightId) {
+            const entry = appData.weights.find(w => w.id === weightId);
+            if (!entry) return;
+
+            document.getElementById('edit-weight-id').value = entry.id;
+            document.getElementById('weight-rabbit-select').value = entry.rabbitId;
+            document.getElementById('weight-grams').value = entry.weightGrams;
+            document.getElementById('weight-datetime').value = toLocalInputDatetime(new Date(entry.timestamp));
+            document.getElementById('weight-note').value = entry.note || '';
+
+            document.getElementById('weight-form-title').textContent = 'Messung bearbeiten';
+            document.getElementById('btn-submit-weight').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Änderungen speichern</span>';
+            document.getElementById('btn-cancel-edit-weight').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+
+            document.getElementById('weight-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetWeightForm(keepSelectedRabbit = true) {
+            const selectedRabbit = document.getElementById('weight-rabbit-select').value;
+            document.getElementById('weight-form').reset();
+            document.getElementById('edit-weight-id').value = '';
+            if (keepSelectedRabbit && selectedRabbit) {
+                document.getElementById('weight-rabbit-select').value = selectedRabbit;
+            }
+            setWeightDateNow();
+            document.getElementById('weight-form-title').textContent = 'Gewicht erfassen';
+            document.getElementById('btn-submit-weight').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>Gewicht speichern</span>';
+            document.getElementById('btn-cancel-edit-weight').classList.add('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function confirmDeleteWeight(weightId) {
+            openConfirmModal(
+                'Messwert löschen?',
+                'Möchtest du diesen Gewichtseintrag wirklich dauerhaft aus der Historie entfernen?',
+                async () => {
+                    appData.weights = appData.weights.filter(w => w.id !== weightId);
+                    await saveData();
+                    renderAll();
+                    showToast('Messwert gelöscht.', 'info');
+                }
+            );
+        }
+
+        /**
+         * Modal-Handler: Tier anlegen / bearbeiten + Foto-Upload (inkl. automatischer Komprimierung)
+         */
+        function handleRabbitPhotoSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 240;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > maxDim) {
+                        h = Math.round(h * (maxDim / w));
+                        w = maxDim;
+                    } else if (h > maxDim) {
+                        w = Math.round(w * (maxDim / h));
+                        h = maxDim;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    currentRabbitPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    updateRabbitPhotoPreview(currentRabbitPhotoDataUrl);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearRabbitPhoto() {
+            currentRabbitPhotoDataUrl = null;
+            const input = document.getElementById('rabbit-photo-input');
+            if (input) input.value = '';
+            updateRabbitPhotoPreview(null);
+        }
+
+        function updateRabbitPhotoPreview(dataUrl) {
+            const preview = document.getElementById('rabbit-photo-preview');
+            const removeBtn = document.getElementById('btn-remove-rabbit-photo');
+            if (!preview) return;
+
+            if (dataUrl) {
+                preview.innerHTML = `<img src="${dataUrl}" alt="Vorschau" class="w-full h-full object-cover">`;
+                if (removeBtn) removeBtn.classList.remove('hidden');
+            } else {
+                preview.innerHTML = '<i data-lucide="camera" class="w-6 h-6"></i>';
+                if (removeBtn) removeBtn.classList.add('hidden');
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
         function openRabbitModal(rabbitId = null) {
-            const isEdit = Boolean(rabbitId);
-            if (!isEdit && !isProUser() && (appData.rabbits || []).length >= 2) {
-                showToast('Im kostenlosen 2-Tiere Free-Tarif sind maximal 2 Tiere möglich. Für weitere Tiere ist die Pro-Version erforderlich.', 'info');
+            if (!rabbitId && !isProUser() && (appData.rabbits || []).length >= 2) {
+                showToast('Im kostenlosen 2-Tiere-Tarif sind maximal 2 Tiere möglich. Bitte den Administrator um Pro-Freischaltung bitten.', 'error');
                 openAccountModal();
                 return;
             }
 
+            syncSpeciesDropdownOptions();
             const modal = document.getElementById('rabbit-modal');
             const form = document.getElementById('rabbit-form');
             form.reset();
             document.getElementById('rabbit-id').value = '';
+            document.getElementById('custom-species-wrapper').classList.add('hidden');
             document.getElementById('rabbit-custom-species').value = '';
             clearRabbitPhoto();
 
-            if (isEdit) {
-                const rabbit = (appData.rabbits || []).find(r => r.id === rabbitId);
+            if (rabbitId) {
+                const rabbit = appData.rabbits.find(r => r.id === rabbitId);
                 if (!rabbit) return;
                 document.getElementById('rabbit-modal-title').textContent = `${rabbit.name} bearbeiten`;
                 document.getElementById('rabbit-id').value = rabbit.id;
-                document.getElementById('rabbit-name').value = rabbit.name || '';
-                populateRabbitSpeciesDropdown(rabbit.species || 'Kaninchen');
+                document.getElementById('rabbit-name').value = rabbit.name;
+                document.getElementById('rabbit-species').value = rabbit.species || 'Kaninchen';
                 document.getElementById('rabbit-gender').value = rabbit.gender || 'Weiblich';
                 document.getElementById('rabbit-breed').value = rabbit.breed || '';
                 document.getElementById('rabbit-birthdate').value = rabbit.birthdate || '';
                 document.getElementById('rabbit-target-weight').value = rabbit.targetWeight || '';
                 document.getElementById('rabbit-notes').value = rabbit.notes || '';
+                currentRabbitPhotoDataUrl = rabbit.photoDataUrl || null;
+                updateRabbitPhotoPreview(currentRabbitPhotoDataUrl);
 
                 const colorRadio = document.querySelector(`input[name="rabbit-color"][value="${rabbit.color}"]`);
                 if (colorRadio) colorRadio.checked = true;
-
-                if (rabbit.photoDataUrl) {
-                    currentRabbitPhotoDataUrl = rabbit.photoDataUrl;
-                    updateRabbitPhotoPreview(rabbit.photoDataUrl);
-                }
             } else {
-                document.getElementById('rabbit-modal-title').textContent = 'Neues Kleintier';
-                populateRabbitSpeciesDropdown('Kaninchen');
-                const usedColors = (appData.rabbits || []).map(r => r.color);
-                const radios = Array.from(document.querySelectorAll('input[name="rabbit-color"]'));
-                const unused = radios.find(r => !usedColors.includes(r.value));
-                if (unused) unused.checked = true;
+                document.getElementById('rabbit-modal-title').textContent = 'Neues Kleintier anlegen';
+                const palette = ['#5C8364', '#D97757', '#3B82F6', '#8B5CF6', '#D97706', '#EC4899', '#0D9488', '#6366F1', '#E11D48', '#475569'];
+                const nextColor = palette[appData.rabbits.length % palette.length];
+                const radio = document.querySelector(`input[name="rabbit-color"][value="${nextColor}"]`);
+                if (radio) radio.checked = true;
             }
 
             modal.classList.remove('hidden');
@@ -2877,123 +3379,99 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             modal.classList.remove('flex');
         }
 
-        function handleRabbitPhotoSelect(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const maxDim = 240;
-                    let w = img.width;
-                    let h = img.height;
-                    if (w > h && w > maxDim) {
-                        h = Math.round((h * maxDim) / w);
-                        w = maxDim;
-                    } else if (h > maxDim) {
-                        w = Math.round((w * maxDim) / h);
-                        h = maxDim;
-                    }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, w, h);
-                    currentRabbitPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.8);
-                    updateRabbitPhotoPreview(currentRabbitPhotoDataUrl);
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function updateRabbitPhotoPreview(dataUrl) {
-            const preview = document.getElementById('rabbit-photo-preview');
-            const removeBtn = document.getElementById('btn-remove-rabbit-photo');
-            if (dataUrl) {
-                preview.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover" alt="Vorschau">`;
-                removeBtn.classList.remove('hidden');
-            } else {
-                preview.innerHTML = `<i data-lucide="camera" class="w-6 h-6"></i>`;
-                removeBtn.classList.add('hidden');
-                if (window.lucide) lucide.createIcons();
-            }
-        }
-
-        function clearRabbitPhoto() {
-            currentRabbitPhotoDataUrl = null;
-            const input = document.getElementById('rabbit-photo-input');
-            if (input) input.value = '';
-            updateRabbitPhotoPreview(null);
-        }
-
         async function handleRabbitSubmit(event) {
             event.preventDefault();
             const id = document.getElementById('rabbit-id').value;
             const name = document.getElementById('rabbit-name').value.trim();
-            if (!name) return;
+            let species = document.getElementById('rabbit-species').value;
+            const customSpeciesInput = document.getElementById('rabbit-custom-species').value.trim();
 
-            let species = document.getElementById('rabbit-species').value || 'Kaninchen';
             if (species === '__custom__') {
-                const customSpeciesVal = document.getElementById('rabbit-custom-species').value.trim();
-                if (!customSpeciesVal) {
-                    showToast('Bitte gib einen Namen für die neue Tierart ein.', 'error');
+                if (!customSpeciesInput) {
+                    showToast('Bitte gib einen Namen für die eigene Tierart ein.', 'error');
                     document.getElementById('rabbit-custom-species').focus();
                     return;
                 }
-                species = customSpeciesVal;
-                saveCustomSpecies(species);
+                species = customSpeciesInput;
+                try {
+                    const existingCustom = JSON.parse(localStorage.getItem(CUSTOM_SPECIES_KEY) || '[]') || [];
+                    if (!existingCustom.includes(species) && !DEFAULT_SPECIES_LIST.includes(species)) {
+                        existingCustom.push(species);
+                        localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(existingCustom));
+                    }
+                } catch (e) {}
             }
 
+            const gender = document.getElementById('rabbit-gender').value;
+            const breed = document.getElementById('rabbit-breed').value.trim();
+            const birthdate = document.getElementById('rabbit-birthdate').value;
+            const targetWeightRaw = document.getElementById('rabbit-target-weight').value;
+            const targetWeight = targetWeightRaw ? parseInt(targetWeightRaw, 10) : null;
+            const notes = document.getElementById('rabbit-notes').value.trim();
+            const colorEl = document.querySelector('input[name="rabbit-color"]:checked');
+            const color = colorEl ? colorEl.value : '#5C8364';
+
+            if (!name) return;
+
             if (!id && !isProUser() && (appData.rabbits || []).length >= 2) {
-                showToast('Im Free-Tarif sind maximal 2 Tiere möglich.', 'error');
+                showToast('Im kostenlosen 2-Tiere-Tarif sind maximal 2 Tiere möglich.', 'error');
                 closeRabbitModal();
                 openAccountModal();
                 return;
             }
 
-            const selectedColorEl = document.querySelector('input[name="rabbit-color"]:checked');
-            const targetWeightRaw = document.getElementById('rabbit-target-weight').value;
-
-            const rabbitPayload = {
-                id: id || 'rab_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                name,
-                species,
-                gender: document.getElementById('rabbit-gender').value || 'Unbekannt',
-                breed: document.getElementById('rabbit-breed').value.trim(),
-                birthdate: document.getElementById('rabbit-birthdate').value || '',
-                targetWeight: targetWeightRaw ? parseInt(targetWeightRaw, 10) : null,
-                color: selectedColorEl ? selectedColorEl.value : '#5C8364',
-                notes: document.getElementById('rabbit-notes').value.trim(),
-                photoDataUrl: currentRabbitPhotoDataUrl || null
-            };
-
             if (id) {
                 const idx = appData.rabbits.findIndex(r => r.id === id);
-                if (idx !== -1) appData.rabbits[idx] = rabbitPayload;
+                if (idx !== -1) {
+                    appData.rabbits[idx] = {
+                        ...appData.rabbits[idx],
+                        name,
+                        species,
+                        gender,
+                        breed,
+                        birthdate,
+                        targetWeight,
+                        notes,
+                        color,
+                        photoDataUrl: currentRabbitPhotoDataUrl
+                    };
+                }
+                showToast(`Profil von ${name} aktualisiert.`, 'success');
             } else {
-                appData.rabbits.push(rabbitPayload);
+                appData.rabbits.push({
+                    id: 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name,
+                    species,
+                    gender,
+                    breed,
+                    birthdate,
+                    targetWeight,
+                    color,
+                    notes,
+                    photoDataUrl: currentRabbitPhotoDataUrl
+                });
+                showToast(`${name} (${species}) erfolgreich angelegt.`, 'success');
             }
 
-            await saveData();
             closeRabbitModal();
-            if (!sectionExpandedState.rabbits) {
-                toggleSectionCollapse('rabbits');
-            }
+            await saveData();
             renderAll();
-            showToast(id ? `Profil von ${name} aktualisiert.` : `${name} erfolgreich angelegt!`, 'success');
         }
 
         function confirmDeleteRabbit(rabbitId) {
-            const rabbit = (appData.rabbits || []).find(r => r.id === rabbitId);
+            const rabbit = appData.rabbits.find(r => r.id === rabbitId);
             if (!rabbit) return;
+
             openConfirmModal(
-                `${rabbit.name} wirklich löschen?`,
-                `Alle gespeicherten Gewichtsmessungen und Gesundheitseinträge von ${rabbit.name} werden ebenfalls entfernt.`,
+                `${rabbit.name} löschen?`,
+                `Möchtest du "${rabbit.name}" und alle zugehörigen Gewichtseinträge und Gesundheitseinträge wirklich löschen?`,
                 async () => {
                     appData.rabbits = appData.rabbits.filter(r => r.id !== rabbitId);
                     appData.weights = appData.weights.filter(w => w.rabbitId !== rabbitId);
                     appData.healthRecords = (appData.healthRecords || []).filter(h => h.rabbitId !== rabbitId);
+                    if (appData.rabbits.length === 0) {
+                        localStorage.setItem(`${USER_CLEARED_KEY}_${currentUser?.id || 'guest'}`, 'true');
+                    }
                     await saveData();
                     renderAll();
                     showToast(`${rabbit.name} wurde gelöscht.`, 'info');
@@ -3002,419 +3480,85 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
         }
 
         /**
-         * Gewichtseingabe & Historie
+         * Gesundheit, Impfpass & Medikamente
          */
-        function setWeightDateNow() {
-            const now = new Date();
-            const tzOffset = now.getTimezoneOffset() * 60000;
-            const localISOTime = new Date(now - tzOffset).toISOString().slice(0, 16);
-            document.getElementById('weight-datetime').value = localISOTime;
-        }
+        function renderHealthRecords() {
+            const listEl = document.getElementById('health-records-list');
+            const emptyEl = document.getElementById('health-empty-state');
+            if (!listEl || !emptyEl) return;
 
-        function quickSelectForWeighing(rabbitId) {
-            resetWeightForm();
-            document.getElementById('weight-rabbit-select').value = rabbitId;
-            const weightInput = document.getElementById('weight-grams');
-            weightInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setTimeout(() => weightInput.focus(), 250);
-        }
+            const filterId = document.getElementById('health-rabbit-filter')?.value || 'all';
+            const records = [...(appData.healthRecords || [])]
+                .filter(h => filterId === 'all' || h.rabbitId === filterId)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-        function resetWeightForm() {
-            document.getElementById('edit-weight-id').value = '';
-            document.getElementById('weight-grams').value = '';
-            document.getElementById('weight-note').value = '';
-            document.getElementById('weight-form-title').textContent = 'Gewicht erfassen';
-            document.getElementById('btn-submit-weight').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>Gewicht speichern</span>';
-            document.getElementById('btn-cancel-edit-weight').classList.add('hidden');
-            setWeightDateNow();
-            if (window.lucide) lucide.createIcons();
-        }
-
-        async function handleWeightSubmit(event) {
-            event.preventDefault();
-            const rabbitId = document.getElementById('weight-rabbit-select').value;
-            const grams = parseInt(document.getElementById('weight-grams').value, 10);
-            const dtVal = document.getElementById('weight-datetime').value;
-            const note = document.getElementById('weight-note').value.trim();
-            const editId = document.getElementById('edit-weight-id').value;
-
-            if (!rabbitId) {
-                showToast('Bitte lege zuerst ein Tierprofil an.', 'error');
-                openRabbitModal();
-                return;
-            }
-            if (!grams || grams <= 0 || !dtVal) return;
-
-            const isoTimestamp = new Date(dtVal).toISOString();
-
-            if (editId) {
-                const idx = appData.weights.findIndex(w => w.id === editId);
-                if (idx !== -1) {
-                    appData.weights[idx] = {
-                        ...appData.weights[idx],
-                        rabbitId,
-                        weightGrams: grams,
-                        timestamp: isoTimestamp,
-                        note
-                    };
-                }
-            } else {
-                appData.weights.push({
-                    id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    rabbitId,
-                    weightGrams: grams,
-                    timestamp: isoTimestamp,
-                    note
-                });
-            }
-
-            await saveData();
-            resetWeightForm();
-            renderAll();
-            const rabbit = appData.rabbits.find(r => r.id === rabbitId);
-            showToast(editId ? 'Messung aktualisiert.' : `${grams} g für ${rabbit ? rabbit.name : 'Tier'} gespeichert!`, 'success');
-        }
-
-        function editWeightEntry(weightId) {
-            const entry = (appData.weights || []).find(w => w.id === weightId);
-            if (!entry) return;
-
-            document.getElementById('edit-weight-id').value = entry.id;
-            document.getElementById('weight-rabbit-select').value = entry.rabbitId;
-            document.getElementById('weight-grams').value = entry.weightGrams;
-            document.getElementById('weight-note').value = entry.note || '';
-
-            const d = new Date(entry.timestamp);
-            const tzOffset = d.getTimezoneOffset() * 60000;
-            document.getElementById('weight-datetime').value = new Date(d - tzOffset).toISOString().slice(0, 16);
-
-            document.getElementById('weight-form-title').textContent = 'Messung bearbeiten';
-            document.getElementById('btn-submit-weight').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Änderung speichern</span>';
-            document.getElementById('btn-cancel-edit-weight').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-
-            document.getElementById('weight-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function confirmDeleteWeight(weightId) {
-            openConfirmModal(
-                'Gewichtsmessung löschen?',
-                'Möchtest du diesen Gewichtseintrag wirklich dauerhaft entfernen?',
-                async () => {
-                    appData.weights = appData.weights.filter(w => w.id !== weightId);
-                    await saveData();
-                    renderAll();
-                    showToast('Eintrag gelöscht.', 'info');
-                }
-            );
-        }
-
-        function renderHistoryTable() {
-            const tbody = document.getElementById('history-table-body');
-            const emptyState = document.getElementById('history-empty-state');
-            const speciesFilter = document.getElementById('history-species-filter').value;
-            const rabbitFilter = document.getElementById('history-rabbit-filter').value;
-
-            const rabbits = appData.rabbits || [];
-            const allWeightsSortedAsc = [...(appData.weights || [])].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
-
-            const diffMap = {};
-            const lastByRabbit = {};
-            allWeightsSortedAsc.forEach(w => {
-                if (lastByRabbit[w.rabbitId] !== undefined) {
-                    diffMap[w.id] = w.weightGrams - lastByRabbit[w.rabbitId];
-                } else {
-                    diffMap[w.id] = null;
-                }
-                lastByRabbit[w.rabbitId] = w.weightGrams;
-            });
-
-            const filteredDesc = [...allWeightsSortedAsc].reverse().filter(w => {
-                const r = rabbits.find(rab => rab.id === w.rabbitId);
-                if (!r) return false;
-                if (speciesFilter !== 'all' && (r.species || 'Kaninchen') !== speciesFilter) return false;
-                if (rabbitFilter !== 'all' && w.rabbitId !== rabbitFilter) return false;
-                return true;
-            });
-
-            if (filteredDesc.length === 0) {
-                tbody.innerHTML = '';
-                emptyState.classList.remove('hidden');
+            if (records.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
                 return;
             }
 
-            emptyState.classList.add('hidden');
-            tbody.innerHTML = filteredDesc.map(w => {
-                const r = rabbits.find(rab => rab.id === w.rabbitId);
-                const diff = diffMap[w.id];
-                let diffHtml = '<span class="text-xs text-stone-400">Erstmessung</span>';
-                if (diff !== null) {
-                    if (diff > 0) {
-                        diffHtml = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">+${diff} g</span>`;
-                    } else if (diff < 0) {
-                        diffHtml = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">${diff} g</span>`;
-                    } else {
-                        diffHtml = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-600">±0 g</span>`;
-                    }
+            emptyEl.classList.add('hidden');
+            listEl.innerHTML = records.map(rec => {
+                const rabbit = (appData.rabbits || []).find(r => r.id === rec.rabbitId);
+                const rabbitName = rabbit ? rabbit.name : 'Unbekanntes Tier';
+                const rabbitColor = rabbit ? rabbit.color : '#0284C7';
+
+                const typeBadges = {
+                    'Impfung': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    'Medikament': 'bg-amber-50 text-amber-800 border-amber-200',
+                    'Tierarztbesuch': 'bg-sky-50 text-sky-700 border-sky-200',
+                    'Kotprobe': 'bg-purple-50 text-purple-700 border-purple-200',
+                    'Sonstiges': 'bg-stone-100 text-stone-700 border-stone-200'
+                };
+                const badgeClass = typeBadges[rec.type] || 'bg-stone-100 text-stone-700 border-stone-200';
+
+                let dueHtml = '';
+                if (rec.dueDate) {
+                    const dueObj = new Date(rec.dueDate);
+                    const isOverdue = dueObj < new Date(new Date().toDateString());
+                    dueHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md ${isOverdue ? 'bg-rose-50 text-rose-700' : 'bg-stone-100 text-stone-600'}">
+                        <i data-lucide="bell" class="w-3 h-3"></i>
+                        Nächster Termin: ${formatDateOnly(rec.dueDate)}
+                    </span>`;
                 }
 
                 return `
-                    <tr class="hover:bg-stone-50/70 transition">
-                        <td class="py-3.5 px-4 sm:px-6 text-xs sm:text-sm text-stone-700 whitespace-nowrap">${formatDateTime(w.timestamp)}</td>
-                        <td class="py-3.5 px-4 whitespace-nowrap">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${r ? r.color : '#5C8364'}"></span>
-                                <span class="font-semibold text-stone-800 text-xs sm:text-sm">${r ? escapeHtml(r.name) : 'Unbekannt'}</span>
+                    <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-50/70 transition">
+                        <div class="space-y-1.5 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(rec.type)}</span>
+                                <span class="font-display font-bold text-sm text-stone-800">${escapeHtml(rec.title)}</span>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600">
+                                    <span class="w-2 h-2 rounded-full" style="background-color: ${rabbitColor}"></span>
+                                    ${escapeHtml(rabbitName)}
+                                </span>
                             </div>
-                        </td>
-                        <td class="py-3.5 px-4 font-display font-bold text-stone-800 whitespace-nowrap">${w.weightGrams} g</td>
-                        <td class="py-3.5 px-4 whitespace-nowrap">${diffHtml}</td>
-                        <td class="py-3.5 px-4 text-xs text-stone-500 max-w-xs truncate">${w.note ? escapeHtml(w.note) : '–'}</td>
-                        <td class="py-3.5 px-4 sm:px-6 text-right whitespace-nowrap">
-                            <button type="button" onclick="editWeightEntry('${w.id}')" title="Bearbeiten" class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
-                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            <div class="flex flex-wrap items-center gap-3 text-xs text-stone-500">
+                                <span>Datum: <strong>${formatDateOnly(rec.date)}</strong></span>
+                                ${dueHtml}
+                            </div>
+                            ${rec.notes ? `<p class="text-xs text-stone-500">${escapeHtml(rec.notes)}</p>` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-1 shrink-0 self-end sm:self-center">
+                            <button type="button" onclick="openHealthModal('${rec.id}')" title="Bearbeiten" class="p-1.5 rounded-lg text-stone-400 hover:text-sage-700 hover:bg-sage-50 transition">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
                             </button>
-                            <button type="button" onclick="confirmDeleteWeight('${w.id}')" title="Löschen" class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <button type="button" onclick="confirmDeleteHealth('${rec.id}')" title="Löschen" class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
-                        </td>
-                    </tr>
+                        </div>
+                    </div>
                 `;
             }).join('');
-
-            if (window.lucide) lucide.createIcons();
         }
 
-        /**
-         * Diagramm (Normal & Vollbild)
-         */
-        function setChartRange(range) {
-            currentChartRange = range;
-            ['chart-range-buttons', 'fs-chart-range-buttons'].forEach(groupId => {
-                const container = document.getElementById(groupId);
-                if (!container) return;
-                container.querySelectorAll('button').forEach(btn => {
-                    if (btn.dataset.range === range) {
-                        btn.className = 'px-2.5 py-1 rounded-lg transition bg-white text-stone-900 shadow-xs';
-                    } else {
-                        btn.className = 'px-2.5 py-1 rounded-lg transition text-stone-600 hover:text-stone-900';
-                    }
-                });
-            });
-            renderChart();
-        }
-
-        function buildChartConfig() {
-            const speciesFilter = document.getElementById('chart-species-filter').value;
-            const rabbitFilter = document.getElementById('chart-rabbit-filter').value;
-            const rabbits = (appData.rabbits || []).filter(r => {
-                if (speciesFilter !== 'all' && (r.species || 'Kaninchen') !== speciesFilter) return false;
-                if (rabbitFilter !== 'all' && r.id !== rabbitFilter) return false;
-                return true;
-            });
-
-            let cutoffTime = null;
-            if (currentChartRange !== 'all') {
-                const days = parseInt(currentChartRange, 10);
-                cutoffTime = Date.now() - days * 24 * 60 * 60 * 1000;
-            }
-
-            const datasets = [];
-            let showTargetHint = false;
-
-            rabbits.forEach(r => {
-                const points = (appData.weights || [])
-                    .filter(w => w.rabbitId === r.id)
-                    .filter(w => !cutoffTime || new Date(w.timestamp).getTime() >= cutoffTime)
-                    .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
-                    .map(w => ({
-                        x: new Date(w.timestamp).getTime(),
-                        y: w.weightGrams,
-                        note: w.note || ''
-                    }));
-
-                if (points.length > 0) {
-                    datasets.push({
-                        label: r.name,
-                        data: points,
-                        borderColor: r.color || '#5C8364',
-                        backgroundColor: r.color || '#5C8364',
-                        borderWidth: 2.5,
-                        pointRadius: 4,
-                        pointHoverRadius: 6,
-                        tension: 0.25,
-                        fill: false
-                    });
-
-                    if (rabbitFilter !== 'all' && r.targetWeight && points.length >= 1) {
-                        showTargetHint = true;
-                        const minX = points[0].x;
-                        const maxX = points[points.length - 1].x;
-                        datasets.push({
-                            label: `${r.name} (Ziel: ${r.targetWeight} g)`,
-                            data: [
-                                { x: minX, y: r.targetWeight },
-                                { x: maxX, y: r.targetWeight }
-                            ],
-                            borderColor: r.color || '#5C8364',
-                            borderWidth: 1.5,
-                            borderDash: [6, 6],
-                            pointRadius: 0,
-                            fill: false
-                        });
-                    }
-                }
-            });
-
-            const hintEl = document.getElementById('chart-target-hint');
-            const fsHintEl = document.getElementById('fs-chart-target-hint');
-            if (showTargetHint) {
-                if (hintEl) hintEl.classList.remove('hidden');
-                if (fsHintEl) fsHintEl.classList.remove('hidden');
-            } else {
-                if (hintEl) hintEl.classList.add('hidden');
-                if (fsHintEl) fsHintEl.classList.add('hidden');
-            }
-
-            return {
-                type: 'line',
-                data: { datasets },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: {
-                        mode: 'nearest',
-                        intersect: false
-                    },
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                usePointStyle: true,
-                                boxWidth: 8,
-                                font: { family: 'Inter', size: 12 }
-                            }
-                        },
-                        tooltip: {
-                            backgroundColor: '#292524',
-                            padding: 10,
-                            cornerRadius: 10,
-                            callbacks: {
-                                title: (items) => {
-                                    if (!items.length) return '';
-                                    return formatDateTime(items[0].parsed.x);
-                                },
-                                label: (ctx) => {
-                                    const raw = ctx.raw || {};
-                                    const noteSuffix = raw.note ? ` — "${raw.note}"` : '';
-                                    return `${ctx.dataset.label}: ${ctx.parsed.y} g${noteSuffix}`;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            type: 'time',
-                            time: {
-                                tooltipFormat: 'dd.MM.yyyy HH:mm',
-                                displayFormats: {
-                                    day: 'dd.MM.',
-                                    week: 'dd.MM.',
-                                    month: 'MM/yyyy'
-                                }
-                            },
-                            grid: { display: false },
-                            ticks: { font: { family: 'Inter', size: 11 }, color: '#78716C' }
-                        },
-                        y: {
-                            beginAtZero: false,
-                            grid: { color: '#F5F5F4' },
-                            ticks: {
-                                font: { family: 'Inter', size: 11 },
-                                color: '#78716C',
-                                callback: (val) => `${val} g`
-                            }
-                        }
-                    }
-                }
-            };
-        }
-
-        function renderChart() {
-            const canvas = document.getElementById('weightChart');
-            if (!canvas || typeof Chart === 'undefined') return;
-
-            if (chartInstance) {
-                chartInstance.destroy();
-                chartInstance = null;
-            }
-            chartInstance = new Chart(canvas.getContext('2d'), buildChartConfig());
-
-            const fsModal = document.getElementById('chart-fullscreen-modal');
-            if (fsModal && !fsModal.classList.contains('hidden')) {
-                renderFullscreenChart();
-            }
-        }
-
-        function renderFullscreenChart() {
-            const fsCanvas = document.getElementById('fullscreenWeightChart');
-            if (!fsCanvas || typeof Chart === 'undefined') return;
-
-            if (fullscreenChartInstance) {
-                fullscreenChartInstance.destroy();
-                fullscreenChartInstance = null;
-            }
-            fullscreenChartInstance = new Chart(fsCanvas.getContext('2d'), buildChartConfig());
-        }
-
-        function openChartFullscreenModal() {
-            const modal = document.getElementById('chart-fullscreen-modal');
-            document.getElementById('fs-chart-species-filter').value = document.getElementById('chart-species-filter').value;
-            updateFilteredRabbitDropdown('fs-chart-species-filter', 'fs-chart-rabbit-filter', 'Alle Tiere (Vergleich)');
-            document.getElementById('fs-chart-rabbit-filter').value = document.getElementById('chart-rabbit-filter').value;
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            renderFullscreenChart();
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function closeChartFullscreenModal() {
-            const modal = document.getElementById('chart-fullscreen-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            if (fullscreenChartInstance) {
-                fullscreenChartInstance.destroy();
-                fullscreenChartInstance = null;
-            }
-        }
-
-        function syncFullscreenChartFilters(changedType) {
-            if (changedType === 'species') {
-                document.getElementById('chart-species-filter').value = document.getElementById('fs-chart-species-filter').value;
-                updateFilteredRabbitDropdown('fs-chart-species-filter', 'fs-chart-rabbit-filter', 'Alle Tiere (Vergleich)');
-                updateFilteredRabbitDropdown('chart-species-filter', 'chart-rabbit-filter', 'Alle Tiere (Vergleich)');
-            } else {
-                document.getElementById('chart-rabbit-filter').value = document.getElementById('fs-chart-rabbit-filter').value;
-            }
-            renderChart();
-        }
-
-        /**
-         * Gesundheit, Impfpass & Medikamente
-         */
         function openHealthModal(healthId = null) {
-            if (!isProUser()) {
-                showToast('Der Gesundheits- & Impfpass-Tracker ist Teil der Pro-Variante.', 'info');
-                openAccountModal();
-                return;
-            }
             if ((appData.rabbits || []).length === 0) {
-                showToast('Bitte lege zuerst ein Tierprofil an.', 'error');
-                openRabbitModal();
+                showToast('Bitte lege zuerst ein Tier an.', 'error');
                 return;
             }
-
             const modal = document.getElementById('health-modal');
             const form = document.getElementById('health-form');
             form.reset();
@@ -3422,16 +3566,16 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             document.getElementById('health-date').value = new Date().toISOString().slice(0, 10);
 
             if (healthId) {
-                const item = (appData.healthRecords || []).find(h => h.id === healthId);
-                if (!item) return;
+                const rec = (appData.healthRecords || []).find(h => h.id === healthId);
+                if (!rec) return;
                 document.getElementById('health-modal-title').textContent = 'Gesundheitseintrag bearbeiten';
-                document.getElementById('health-id').value = item.id;
-                document.getElementById('health-rabbit-select').value = item.rabbitId;
-                document.getElementById('health-type').value = item.type || 'Impfung';
-                document.getElementById('health-title').value = item.title || '';
-                document.getElementById('health-date').value = item.date || '';
-                document.getElementById('health-due-date').value = item.dueDate || '';
-                document.getElementById('health-notes').value = item.notes || '';
+                document.getElementById('health-id').value = rec.id;
+                document.getElementById('health-rabbit-select').value = rec.rabbitId;
+                document.getElementById('health-type').value = rec.type;
+                document.getElementById('health-title').value = rec.title;
+                document.getElementById('health-date').value = rec.date;
+                document.getElementById('health-due-date').value = rec.dueDate || '';
+                document.getElementById('health-notes').value = rec.notes || '';
             } else {
                 document.getElementById('health-modal-title').textContent = 'Neuer Gesundheitseintrag';
             }
@@ -3450,113 +3594,66 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
         async function handleHealthSubmit(event) {
             event.preventDefault();
             const id = document.getElementById('health-id').value;
-            const payload = {
-                id: id || 'hlth_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                rabbitId: document.getElementById('health-rabbit-select').value,
-                type: document.getElementById('health-type').value,
-                title: document.getElementById('health-title').value.trim(),
-                date: document.getElementById('health-date').value,
-                dueDate: document.getElementById('health-due-date').value || '',
-                notes: document.getElementById('health-notes').value.trim()
-            };
+            const rabbitId = document.getElementById('health-rabbit-select').value;
+            const type = document.getElementById('health-type').value;
+            const title = document.getElementById('health-title').value.trim();
+            const date = document.getElementById('health-date').value;
+            const dueDate = document.getElementById('health-due-date').value || null;
+            const notes = document.getElementById('health-notes').value.trim();
 
-            if (!appData.healthRecords) appData.healthRecords = [];
+            if (!rabbitId || !title || !date) return;
+            if (!Array.isArray(appData.healthRecords)) appData.healthRecords = [];
+
             if (id) {
                 const idx = appData.healthRecords.findIndex(h => h.id === id);
-                if (idx !== -1) appData.healthRecords[idx] = payload;
+                if (idx !== -1) {
+                    appData.healthRecords[idx] = { ...appData.healthRecords[idx], rabbitId, type, title, date, dueDate, notes };
+                }
+                showToast('Gesundheitseintrag aktualisiert.', 'success');
             } else {
-                appData.healthRecords.push(payload);
+                appData.healthRecords.push({
+                    id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    rabbitId,
+                    type,
+                    title,
+                    date,
+                    dueDate,
+                    notes
+                });
+                showToast('Gesundheitseintrag gespeichert.', 'success');
             }
 
-            await saveData();
             closeHealthModal();
-            renderKPIs();
-            renderHealthRecords();
-            showToast('Gesundheitseintrag gespeichert!', 'success');
+            await saveData();
+            renderAll();
         }
 
-        function confirmDeleteHealthRecord(healthId) {
+        function confirmDeleteHealth(healthId) {
             openConfirmModal(
                 'Gesundheitseintrag löschen?',
-                'Möchtest du diesen Eintrag wirklich löschen?',
+                'Möchtest du diesen Eintrag wirklich entfernen?',
                 async () => {
                     appData.healthRecords = (appData.healthRecords || []).filter(h => h.id !== healthId);
                     await saveData();
-                    renderKPIs();
-                    renderHealthRecords();
+                    renderAll();
                     showToast('Eintrag gelöscht.', 'info');
                 }
             );
         }
 
-        function renderHealthRecords() {
-            const list = document.getElementById('health-records-list');
-            const empty = document.getElementById('health-empty-state');
-            const filter = document.getElementById('health-rabbit-filter').value;
-            const rabbits = appData.rabbits || [];
-
-            const records = [...(appData.healthRecords || [])]
-                .filter(h => filter === 'all' || h.rabbitId === filter)
-                .sort((a, b) => new Date(b.date) - new Date(a.date));
-
-            if (records.length === 0) {
-                list.innerHTML = '';
-                empty.classList.remove('hidden');
-                return;
-            }
-
-            empty.classList.add('hidden');
-            list.innerHTML = records.map(h => {
-                const r = rabbits.find(rab => rab.id === h.rabbitId);
-                const dueHtml = h.dueDate
-                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">Nächster Termin: ${formatDateOnly(h.dueDate)}</span>`
-                    : '';
-
-                return `
-                    <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-50/70 transition">
-                        <div class="space-y-1 min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">${escapeHtml(h.type)}</span>
-                                <span class="font-semibold text-sm text-stone-800">${escapeHtml(h.title)}</span>
-                                <span class="text-xs text-stone-500">• ${r ? escapeHtml(r.name) : 'Unbekannt'} (${formatDateOnly(h.date)})</span>
-                                ${dueHtml}
-                            </div>
-                            ${h.notes ? `<p class="text-xs text-stone-500">${escapeHtml(h.notes)}</p>` : ''}
-                        </div>
-                        <div class="flex items-center gap-1 shrink-0 self-end sm:self-center">
-                            <button type="button" onclick="openHealthModal('${h.id}')" title="Bearbeiten" class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
-                                <i data-lucide="pencil" class="w-4 h-4"></i>
-                            </button>
-                            <button type="button" onclick="confirmDeleteHealthRecord('${h.id}')" title="Löschen" class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            if (window.lucide) lucide.createIcons();
-        }
-
         /**
-         * Tierarzt-Bericht & PDF Druck
+         * Tierarzt-Bericht & PDF-Druck
          */
         function openVetReportModal() {
-            if (!isProUser()) {
-                showToast('Der 1-Klick Tierarzt-Bericht (PDF) ist Teil der Pro-Variante.', 'info');
-                openAccountModal();
-                return;
-            }
             if ((appData.rabbits || []).length === 0) {
-                showToast('Bitte lege zuerst ein Tierprofil an.', 'error');
-                openRabbitModal();
+                showToast('Bitte lege zuerst ein Tier an.', 'error');
                 return;
             }
-
+            populateRabbitSelects();
+            renderVetReportPreview();
             const modal = document.getElementById('vet-report-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            renderVetReportPreview();
             if (window.lucide) lucide.createIcons();
         }
 
@@ -3566,111 +3663,135 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             modal.classList.remove('flex');
         }
 
-        function buildVetReportHtml() {
+        function getVetReportData() {
             const rabbitId = document.getElementById('report-rabbit-select').value;
             const range = document.getElementById('report-range-select').value;
             const rabbit = (appData.rabbits || []).find(r => r.id === rabbitId);
-            if (!rabbit) return '<p>Kein Tier ausgewählt.</p>';
+            if (!rabbit) return null;
 
-            let cutoff = null;
-            if (range !== 'all') {
-                cutoff = Date.now() - parseInt(range, 10) * 24 * 60 * 60 * 1000;
-            }
-
+            const cutoffMs = range === 'all' ? 0 : Date.now() - (parseInt(range, 10) * 24 * 60 * 60 * 1000);
             const weights = (appData.weights || [])
-                .filter(w => w.rabbitId === rabbit.id)
-                .filter(w => !cutoff || new Date(w.timestamp).getTime() >= cutoff)
+                .filter(w => w.rabbitId === rabbitId && new Date(w.timestamp).getTime() >= cutoffMs)
                 .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
             const health = (appData.healthRecords || [])
-                .filter(h => h.rabbitId === rabbit.id)
+                .filter(h => h.rabbitId === rabbitId)
                 .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-            return `
-                <div class="space-y-4">
-                    <div class="border-b border-stone-200 pb-2">
-                        <h4 class="font-bold text-base text-stone-900">Tierarzt-Bericht: ${escapeHtml(rabbit.name)}</h4>
-                        <p class="text-xs text-stone-600">
-                            Tierart: ${escapeHtml(rabbit.species || 'Kaninchen')} | Geschlecht: ${escapeHtml(rabbit.gender || '–')} |
-                            Rasse: ${escapeHtml(rabbit.breed || '–')} | Geb.: ${rabbit.birthdate ? formatDateOnly(rabbit.birthdate) : '–'}
-                            ${rabbit.targetWeight ? ` | Zielgewicht: ${rabbit.targetWeight} g` : ''}
-                        </p>
-                        ${rabbit.notes ? `<p class="text-xs text-stone-600 mt-1"><strong>Besonderheiten:</strong> ${escapeHtml(rabbit.notes)}</p>` : ''}
-                    </div>
+            return { rabbit, weights, health };
+        }
 
-                    <div>
-                        <h5 class="font-bold text-xs uppercase tracking-wider text-stone-700 mb-1.5">Gewichtsverlauf (${weights.length} Messungen)</h5>
-                        ${weights.length === 0 ? '<p class="text-xs text-stone-500">Keine Messungen im gewählten Zeitraum.</p>' : `
-                            <table class="w-full text-left border-collapse text-xs">
-                                <thead>
-                                    <tr class="border-b border-stone-300 text-stone-600">
-                                        <th class="py-1 pr-3">Datum</th>
-                                        <th class="py-1 pr-3">Gewicht</th>
-                                        <th class="py-1">Notiz</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-stone-200">
-                                    ${weights.map(w => `
-                                        <tr>
-                                            <td class="py-1 pr-3">${formatDateTime(w.timestamp)}</td>
-                                            <td class="py-1 pr-3 font-bold">${w.weightGrams} g</td>
-                                            <td class="py-1">${w.note ? escapeHtml(w.note) : '–'}</td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        `}
-                    </div>
+        function renderVetReportPreview() {
+            const previewEl = document.getElementById('vet-report-preview');
+            const data = getVetReportData();
+            if (!previewEl || !data) return;
 
+            const { rabbit, weights, health } = data;
+            const latestW = weights[0];
+            const minW = weights.length ? Math.min(...weights.map(w => w.weightGrams)) : null;
+            const maxW = weights.length ? Math.max(...weights.map(w => w.weightGrams)) : null;
+
+            previewEl.innerHTML = `
+                <div class="border-b border-stone-200 pb-2.5 flex justify-between items-start">
                     <div>
-                        <h5 class="font-bold text-xs uppercase tracking-wider text-stone-700 mb-1.5">Impfungen, Medikamente & Tierarztbesuche</h5>
-                        ${health.length === 0 ? '<p class="text-xs text-stone-500">Keine Einträge vorhanden.</p>' : `
-                            <ul class="space-y-1 text-xs">
-                                ${health.map(h => `
-                                    <li>
-                                        <strong>${formatDateOnly(h.date)} – [${escapeHtml(h.type)}] ${escapeHtml(h.title)}</strong>
-                                        ${h.dueDate ? ` (Nächster Termin: ${formatDateOnly(h.dueDate)})` : ''}
-                                        ${h.notes ? `: ${escapeHtml(h.notes)}` : ''}
-                                    </li>
-                                `).join('')}
-                            </ul>
-                        `}
+                        <p class="font-bold text-sm text-stone-900">${escapeHtml(rabbit.name)} (${escapeHtml(rabbit.species || 'Kaninchen')})</p>
+                        <p class="text-stone-500">${[rabbit.breed, rabbit.gender, rabbit.birthdate ? 'Geb. ' + formatDateOnly(rabbit.birthdate) : ''].filter(Boolean).join(' • ')}</p>
                     </div>
+                    <span class="text-stone-400">Stand: ${formatDateOnly(new Date().toISOString())}</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center bg-white p-2.5 rounded-xl border border-stone-200/70">
+                    <div><span class="text-stone-400 block">Aktuell</span><strong class="text-stone-800">${latestW ? latestW.weightGrams + ' g' : '–'}</strong></div>
+                    <div><span class="text-stone-400 block">Min / Max</span><strong class="text-stone-800">${minW !== null ? `${minW}–${maxW} g` : '–'}</strong></div>
+                    <div><span class="text-stone-400 block">Messungen</span><strong class="text-stone-800">${weights.length}</strong></div>
+                </div>
+                <div>
+                    <p class="font-bold text-stone-700 mb-1">Letzte Gewichtsmessungen (${weights.length}):</p>
+                    ${weights.length === 0 ? '<p class="text-stone-400">Keine Messungen im gewählten Zeitraum.</p>' : `
+                        <ul class="space-y-1">
+                            ${weights.slice(0, 8).map(w => `<li class="flex justify-between"><span>${formatDateTime(w.timestamp)} ${w.note ? '– ' + escapeHtml(w.note) : ''}</span><strong>${w.weightGrams} g</strong></li>`).join('')}
+                        </ul>
+                    `}
+                </div>
+                <div>
+                    <p class="font-bold text-stone-700 mb-1">Impfungen, Medikamente & Tierarzt (${health.length}):</p>
+                    ${health.length === 0 ? '<p class="text-stone-400">Keine Gesundheitseinträge vorhanden.</p>' : `
+                        <ul class="space-y-1">
+                            ${health.map(h => `<li><strong>${formatDateOnly(h.date)}</strong> [${escapeHtml(h.type)}]: ${escapeHtml(h.title)} ${h.notes ? '(' + escapeHtml(h.notes) + ')' : ''}</li>`).join('')}
+                        </ul>
+                    `}
                 </div>
             `;
         }
 
-        function renderVetReportPreview() {
-            const preview = document.getElementById('vet-report-preview');
-            if (preview) preview.innerHTML = buildVetReportHtml();
-        }
-
         function printVetReport() {
-            const reportContent = buildVetReportHtml();
-            const printWin = window.open('', '_blank', 'width=800,height=900');
+            const data = getVetReportData();
+            if (!data) return;
+            const { rabbit, weights, health } = data;
+
+            const printWin = window.open('', '_blank', 'width=850,height=900');
             if (!printWin) {
-                showToast('Bitte erlaube Pop-ups im Browser für die Druckansicht.', 'error');
+                showToast('Bitte erlaube Pop-ups im Browser, um den Druckbericht zu öffnen.', 'error');
                 return;
             }
+
+            const weightRows = weights.map(w => `
+                <tr>
+                    <td>${formatDateTime(w.timestamp)}</td>
+                    <td><strong>${w.weightGrams} g</strong></td>
+                    <td>${escapeHtml(w.note || '–')}</td>
+                </tr>
+            `).join('');
+
+            const healthRows = health.map(h => `
+                <tr>
+                    <td>${formatDateOnly(h.date)}</td>
+                    <td>${escapeHtml(h.type)}</td>
+                    <td><strong>${escapeHtml(h.title)}</strong>${h.notes ? '<br><small>' + escapeHtml(h.notes) + '</small>' : ''}</td>
+                    <td>${h.dueDate ? formatDateOnly(h.dueDate) : '–'}</td>
+                </tr>
+            `).join('');
+
             printWin.document.write(`
                 <!DOCTYPE html>
                 <html lang="de">
                 <head>
                     <meta charset="UTF-8">
-                    <title>Tierarzt-Bericht – HoppelLog</title>
+                    <title>Tierarzt-Bericht – ${escapeHtml(rabbit.name)}</title>
                     <style>
-                        body { font-family: Arial, sans-serif; color: #1c1917; padding: 28px; line-height: 1.5; }
-                        h4 { margin: 0 0 6px 0; font-size: 20px; }
-                        h5 { margin: 18px 0 8px 0; font-size: 13px; border-bottom: 1px solid #d6d3d1; padding-bottom: 4px; }
-                        table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
-                        th, td { border-bottom: 1px solid #e7e5e4; padding: 6px 8px; text-align: left; }
-                        ul { padding-left: 18px; font-size: 12px; }
-                        li { margin-bottom: 4px; }
+                        body { font-family: Arial, sans-serif; color: #1c1917; padding: 32px; line-height: 1.5; }
+                        h1 { margin: 0 0 4px 0; font-size: 22px; color: #3B5541; }
+                        .sub { color: #57534e; font-size: 13px; margin-bottom: 20px; }
+                        .box { background: #f5f5f4; padding: 14px 18px; border-radius: 10px; margin-bottom: 22px; font-size: 13px; }
+                        h2 { font-size: 15px; border-bottom: 2px solid #e7e5e4; padding-bottom: 6px; margin-top: 24px; }
+                        table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+                        th, td { border-bottom: 1px solid #e7e5e4; padding: 8px 6px; text-align: left; }
+                        th { background: #fafaf9; color: #57534e; }
                     </style>
                 </head>
                 <body>
-                    ${reportContent}
-                    <p style="margin-top: 28px; font-size: 11px; color: #78716c;">Erstellt mit HoppelLog am ${new Date().toLocaleDateString('de-DE')}</p>
+                    <h1>HoppelLog – Tierarzt- & Gesundheitsbericht</h1>
+                    <div class="sub">Erstellt am ${formatDateTime(new Date().toISOString())}</div>
+                    <div class="box">
+                        <strong>Tier:</strong> ${escapeHtml(rabbit.name)} (${escapeHtml(rabbit.species || 'Kaninchen')}) &nbsp;|&nbsp;
+                        <strong>Rasse:</strong> ${escapeHtml(rabbit.breed || '–')} &nbsp;|&nbsp;
+                        <strong>Geschlecht:</strong> ${escapeHtml(rabbit.gender || '–')} &nbsp;|&nbsp;
+                        <strong>Geburtsdatum:</strong> ${rabbit.birthdate ? formatDateOnly(rabbit.birthdate) : '–'}
+                        ${rabbit.notes ? `<br><strong>Besonderheiten:</strong> ${escapeHtml(rabbit.notes)}` : ''}
+                    </div>
+                    <h2>Gewichtsverlauf (${weights.length} Messungen)</h2>
+                    ${weights.length === 0 ? '<p style="font-size:12px;color:#78716c;">Keine Messungen im gewählten Zeitraum.</p>' : `
+                        <table>
+                            <thead><tr><th>Datum & Uhrzeit</th><th>Gewicht</th><th>Notiz</th></tr></thead>
+                            <tbody>${weightRows}</tbody>
+                        </table>
+                    `}
+                    <h2>Impfpass, Medikamente & Tierarztbesuche (${health.length})</h2>
+                    ${health.length === 0 ? '<p style="font-size:12px;color:#78716c;">Keine Gesundheitseinträge dokumentiert.</p>' : `
+                        <table>
+                            <thead><tr><th>Datum</th><th>Kategorie</th><th>Bezeichnung / Befund</th><th>Nächster Termin</th></tr></thead>
+                            <tbody>${healthRows}</tbody>
+                        </table>
+                    `}
                     <script>window.onload = function() { window.print(); };<\/script>
                 </body>
                 </html>
@@ -3679,13 +3800,15 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
         }
 
         /**
-         * Speicherort Modal
+         * Weitere Modals & Bestätigungen
          */
         function openStorageModal() {
             const modal = document.getElementById('storage-modal');
-            const detailEl = document.getElementById('cloud-sync-detail-text');
-            if (detailEl && appData.lastUpdated) {
-                detailEl.textContent = `Letzte Aktualisierung: ${formatDateTime(appData.lastUpdated)}. Deine Tier- und Gewichtsdaten bleiben auf PC & Smartphone automatisch synchron.`;
+            const detailText = document.getElementById('cloud-sync-detail-text');
+            if (detailText && currentUser) {
+                detailText.textContent = isCloudAuthEnabled()
+                    ? `Angemeldet als ${currentUser.email}. Alle Änderungen werden automatisch mit deinem Konto synchronisiert (PC & Smartphone).`
+                    : `Lokaler Modus aktiv. Deine Daten werden im Browser-Speicher dieses Geräts gesichert.`;
             }
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -3698,18 +3821,6 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             modal.classList.remove('flex');
         }
 
-        async function switchToLocalDeviceStorage() {
-            storageMode = isCloudAuthEnabled() ? 'cloud' : 'local';
-            localFileHandle = null;
-            localStorage.setItem(PREFERRED_MODE_KEY, storageMode);
-            await saveData();
-            closeStorageModal();
-            showToast(isCloudAuthEnabled() ? 'Cloud-Synchronisation + Offline-Cache aktiv.' : 'Speicherort auf "Lokal auf diesem Gerät" umgestellt.', 'success');
-        }
-
-        /**
-         * Bestätigungs-Modal & Datenbank leeren
-         */
         function openConfirmModal(title, message, onConfirm) {
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-message').textContent = message;
@@ -3727,18 +3838,19 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             pendingConfirmCallback = null;
         }
 
+        document.getElementById('confirm-action-btn').addEventListener('click', () => {
+            if (typeof pendingConfirmCallback === 'function') {
+                pendingConfirmCallback();
+            }
+            closeConfirmModal();
+        });
+
         function openClearConfirmModal() {
             openConfirmModal(
-                'Gesamte Datenbank leeren?',
-                'Alle deine Tierprofile, Gewichtsmessungen und Gesundheitseinträge werden unwiderruflich gelöscht (auch in der Cloud-Synchronisation).',
+                'Datenbank wirklich leeren?',
+                'Alle angelegten Tierprofile, Gewichtsmessungen und Gesundheitseinträge dieses Kontos werden unwiderruflich gelöscht. Tipp: Lade vorher ein JSON-Backup herunter.',
                 async () => {
-                    appData = {
-                        rabbits: [],
-                        weights: [],
-                        healthRecords: [],
-                        initialized: true,
-                        lastUpdated: new Date().toISOString()
-                    };
+                    appData = { rabbits: [], weights: [], healthRecords: [], initialized: true, lastUpdated: new Date().toISOString() };
                     localStorage.setItem(`${USER_CLEARED_KEY}_${currentUser?.id || 'guest'}`, 'true');
                     await saveData();
                     renderAll();
@@ -3747,9 +3859,19 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             );
         }
 
-        /**
-         * Schnellstart-Hilfe & Rechtliches
-         */
+        function dismissQuickStartBanner() {
+            localStorage.setItem(QUICKSTART_DISMISSED_KEY, 'true');
+            const banner = document.getElementById('quickstart-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function showQuickStartBannerAgain() {
+            localStorage.removeItem(QUICKSTART_DISMISSED_KEY);
+            const banner = document.getElementById('quickstart-banner');
+            if (banner) banner.classList.remove('hidden');
+            closeQuickStartModal();
+        }
+
         function openQuickStartModal() {
             const modal = document.getElementById('quickstart-modal');
             modal.classList.remove('hidden');
@@ -3761,17 +3883,6 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             const modal = document.getElementById('quickstart-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        }
-
-        function dismissQuickStartBanner() {
-            localStorage.setItem(QUICKSTART_DISMISSED_KEY, 'true');
-            document.getElementById('quickstart-banner').classList.add('hidden');
-        }
-
-        function showQuickStartBannerAgain() {
-            localStorage.removeItem(QUICKSTART_DISMISSED_KEY);
-            document.getElementById('quickstart-banner').classList.remove('hidden');
-            closeQuickStartModal();
         }
 
         function openLegalModal(tab = 'imprint') {
@@ -3789,29 +3900,82 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
         }
 
         function switchLegalTab(tab) {
-            const impContent = document.getElementById('legal-content-imprint');
-            const privContent = document.getElementById('legal-content-privacy');
-            const impTab = document.getElementById('tab-legal-imprint');
-            const privTab = document.getElementById('tab-legal-privacy');
+            const imprintContent = document.getElementById('legal-content-imprint');
+            const privacyContent = document.getElementById('legal-content-privacy');
+            const tabImprint = document.getElementById('tab-legal-imprint');
+            const tabPrivacy = document.getElementById('tab-legal-privacy');
 
             if (tab === 'privacy') {
-                impContent.classList.add('hidden');
-                privContent.classList.remove('hidden');
-                privTab.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sage-600 text-white transition';
-                impTab.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+                imprintContent.classList.add('hidden');
+                privacyContent.classList.remove('hidden');
+                tabPrivacy.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sage-600 text-white transition';
+                tabImprint.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
             } else {
-                privContent.classList.add('hidden');
-                impContent.classList.remove('hidden');
-                impTab.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sage-600 text-white transition';
-                privTab.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+                privacyContent.classList.add('hidden');
+                imprintContent.classList.remove('hidden');
+                tabImprint.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sage-600 text-white transition';
+                tabPrivacy.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
             }
         }
 
         /**
-         * Hilfsfunktionen (Datum, Escaping, Toasts)
+         * Hilfsfunktionen (Datum, Alter, Escaping, Toasts)
          */
+        function setWeightDateNow() {
+            const el = document.getElementById('weight-datetime');
+            if (el) el.value = toLocalInputDatetime(new Date());
+        }
+
+        function toLocalInputDatetime(dateObj) {
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+        }
+
+        function formatDateTime(isoString) {
+            const d = new Date(isoString);
+            if (isNaN(d.getTime())) return '–';
+            return d.toLocaleString('de-DE', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }) + ' Uhr';
+        }
+
+        function formatDateShort(isoString) {
+            const d = new Date(isoString);
+            if (isNaN(d.getTime())) return '–';
+            return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        function formatDateOnly(dateString) {
+            if (!dateString) return '–';
+            const d = new Date(dateString);
+            if (isNaN(d.getTime())) return dateString;
+            return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        function calculateAge(birthdateStr) {
+            const birth = new Date(birthdateStr);
+            if (isNaN(birth.getTime())) return '';
+            const now = new Date();
+            if (birth > now) return '';
+            let years = now.getFullYear() - birth.getFullYear();
+            let months = now.getMonth() - birth.getMonth();
+            if (now.getDate() < birth.getDate()) months--;
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            if (years > 0) {
+                return months > 0 ? `${years} J. ${months} M.` : `${years} J.`;
+            }
+            return `${Math.max(1, months)} Mon.`;
+        }
+
         function escapeHtml(str) {
-            return String(str || '')
+            return String(str)
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -3819,49 +3983,12 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
                 .replace(/'/g, '&#039;');
         }
 
-        function formatDateShort(ts) {
-            if (!ts) return '–';
-            const d = new Date(ts);
-            if (isNaN(d.getTime())) return '–';
-            return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-        }
-
-        function formatDateOnly(dateStr) {
-            if (!dateStr) return '–';
-            const parts = String(dateStr).split('-');
-            if (parts.length === 3) return `${parts[2]}.${parts[1]}.${parts[0]}`;
-            return formatDateShort(dateStr);
-        }
-
-        function formatDateTime(ts) {
-            if (!ts) return '–';
-            const d = new Date(ts);
-            if (isNaN(d.getTime())) return '–';
-            return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
-                ', ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
-        }
-
-        function calculateAgeLabel(birthdateStr) {
-            if (!birthdateStr) return '';
-            const birth = new Date(birthdateStr);
-            if (isNaN(birth.getTime())) return '';
-            const now = new Date();
-            let months = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
-            if (months < 0) return '';
-            if (months < 12) return `${months} Mon.`;
-            const years = Math.floor(months / 12);
-            const remMonths = months % 12;
-            return remMonths > 0 ? `${years} J. ${remMonths} M.` : `${years} J.`;
-        }
-
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
-            if (!container) return;
-
             const colors = {
-                success: 'bg-sage-700 text-white',
-                error: 'bg-rose-600 text-white',
-                info: 'bg-stone-800 text-white'
+                success: 'bg-emerald-800 text-white border-emerald-700',
+                error: 'bg-rose-800 text-white border-rose-700',
+                info: 'bg-stone-800 text-white border-stone-700'
             };
             const icons = {
                 success: 'check-circle-2',
@@ -3870,72 +3997,55 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             };
 
             const toast = document.createElement('div');
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg text-xs font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
             toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
             container.appendChild(toast);
             if (window.lucide) lucide.createIcons();
 
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
             setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(8px)';
+                toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
-            }, 3800);
+            }, 3400);
         }
 
-        /**
-         * App-Initialisierung beim Laden der Seite
-         */
-        document.addEventListener('DOMContentLoaded', async () => {
+        // App-Initialisierung
+        document.addEventListener('DOMContentLoaded', () => {
             setWeightDateNow();
-
-            const confirmBtn = document.getElementById('confirm-action-btn');
-            if (confirmBtn) {
-                confirmBtn.addEventListener('click', async () => {
-                    if (typeof pendingConfirmCallback === 'function') {
-                        await pendingConfirmCallback();
-                    }
-                    closeConfirmModal();
-                });
-            }
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
-                    closeChartFullscreenModal();
-                    closeRabbitModal();
-                    closeStorageModal();
-                    closeHealthModal();
-                    closeVetReportModal();
-                    closeQuickStartModal();
-                    closeLegalModal();
-                    closeAccountModal();
-                    closeCloudConfigModal();
-                    closeConfirmModal();
+                    const fsModal = document.getElementById('chart-fullscreen-modal');
+                    if (fsModal && !fsModal.classList.contains('hidden')) {
+                        closeChartFullscreenModal();
+                    }
                 }
             });
 
-            // Bei Rückkehr zum Browser-Tab (z. B. Wechsel Handy <-> PC) automatisch neuesten Stand abrufen
+            // Bei Verlassen / Schließen der Seite automatisch abmelden
+            const autoLogoutOnLeave = () => {
+                if (currentUser) {
+                    localStorage.removeItem(SESSION_USER_KEY);
+                }
+            };
+            window.addEventListener('pagehide', autoLogoutOnLeave);
+            window.addEventListener('beforeunload', autoLogoutOnLeave);
+
+            // Bei Rückkehr zum Browser-Tab neuesten Cloud-Stand abrufen
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible' && currentUser && isCloudAuthEnabled()) {
                     syncFromCloudOnLogin(false);
                 }
             });
 
-            try {
-                const savedSession = localStorage.getItem(SESSION_USER_KEY);
-                if (savedSession) {
-                    const parsedUser = JSON.parse(savedSession);
-                    if (parsedUser && parsedUser.email) {
-                        await completeUserSignIn(parsedUser);
-                        return;
-                    }
-                }
-            } catch (e) {
-                localStorage.removeItem(SESSION_USER_KEY);
-            }
+            // Bei Neuladen / Öffnen der Seite stets mit sauberem Login starten
+            localStorage.removeItem(SESSION_USER_KEY);
 
             if (window.lucide) lucide.createIcons();
         });
     </script>
 </body>
 </html>
-```
