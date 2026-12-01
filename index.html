@@ -625,7 +625,7 @@
     <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-400 border-t border-stone-200/60 mt-8">
         <div class="flex items-center gap-2">
             <span>HoppelLog • Kleintier Gewichts- & Gesundheitsverwaltung</span>
-            <span class="px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 border border-sage-200/70 font-medium text-[11px]">Web-App BETA v1.0</span>
+            <span class="px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 border border-sage-200/70 font-medium text-[11px]">Web-App BETA v1.0.1</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-4">
             <button type="button" onclick="openQuickStartModal()" class="hover:text-sage-700 transition">Schnellstart-Hilfe</button>
@@ -1319,6 +1319,112 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400 border-t border-stone-100 pt-3 shrink-0">
             <span>Tipp: Mit <kbd class="px-1.5 py-0.5 bg-stone-100 border border-stone-200 rounded text-stone-600">ESC</kbd> oder „Schließen“ kehrst du zur Übersicht zurück.</span>
             <span id="fs-chart-target-hint" class="hidden text-sage-600 font-medium">--- Gestrichelte Linie = Zielgewicht</span>
+        </div>
+    </div>
+
+    <!-- MODAL 11: Tier-Steckbrief mit großem Foto -->
+    <div id="pet-profile-modal" onclick="if (event.target === this) closePetProfileModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-stone-100 my-auto">
+            <!-- Kopfbereich mit großem Foto / Avatar -->
+            <div id="pet-profile-hero" class="relative h-64 sm:h-72 w-full bg-sage-100 flex items-center justify-center overflow-hidden">
+                <div id="pet-profile-image-container" class="w-full h-full flex items-center justify-center"></div>
+
+                <!-- Schließen-Button oben rechts -->
+                <button type="button" onclick="closePetProfileModal()" title="Steckbrief schließen" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-stone-900/60 hover:bg-stone-900/80 text-white flex items-center justify-center backdrop-blur-xs transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Namens-Overlay unten im Bild -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/80 via-stone-900/45 to-transparent px-6 pt-10 pb-4 text-white">
+                    <div class="flex items-center gap-2">
+                        <span id="pet-profile-color-dot" class="w-3 h-3 rounded-full ring-2 ring-white/80 shrink-0"></span>
+                        <h3 id="pet-profile-name" class="font-display font-extrabold text-2xl leading-tight truncate">Tiername</h3>
+                    </div>
+                    <p id="pet-profile-subtitle" class="text-xs sm:text-sm text-stone-200 mt-0.5 truncate">Tierart • Rasse</p>
+                </div>
+            </div>
+
+            <!-- Steckbrief-Inhalt -->
+            <div class="p-5 sm:p-6 space-y-4">
+                <!-- Stammdaten-Raster -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                    <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                        <span class="text-stone-400 block text-[11px]">Tierart</span>
+                        <strong id="pet-profile-species" class="text-stone-800 font-semibold mt-0.5 block">–</strong>
+                    </div>
+                    <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                        <span class="text-stone-400 block text-[11px]">Geschlecht</span>
+                        <strong id="pet-profile-gender" class="text-stone-800 font-semibold mt-0.5 block">–</strong>
+                    </div>
+                    <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                        <span class="text-stone-400 block text-[11px]">Rasse / Farbe</span>
+                        <strong id="pet-profile-breed" class="text-stone-800 font-semibold mt-0.5 block truncate">–</strong>
+                    </div>
+                    <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                        <span class="text-stone-400 block text-[11px]">Geburtsdatum & Alter</span>
+                        <strong id="pet-profile-birth" class="text-stone-800 font-semibold mt-0.5 block">–</strong>
+                    </div>
+                    <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                        <span class="text-stone-400 block text-[11px]">Aktuelles Gewicht</span>
+                        <strong id="pet-profile-current-weight" class="text-stone-800 font-semibold mt-0.5 block">–</strong>
+                    </div>
+                    <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                        <span class="text-stone-400 block text-[11px]">Zielgewicht / Spanne</span>
+                        <strong id="pet-profile-target-weight" class="text-stone-800 font-semibold mt-0.5 block">–</strong>
+                    </div>
+                </div>
+
+                <!-- Besonderheiten / Notizen -->
+                <div id="pet-profile-notes-box" class="hidden rounded-2xl bg-sage-50/70 border border-sage-200/80 p-3.5 text-xs text-stone-700 space-y-1">
+                    <span class="font-bold text-sage-800 flex items-center gap-1.5">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                        <span>Besonderheiten & Gesundheitshinweise</span>
+                    </span>
+                    <p id="pet-profile-notes" class="leading-relaxed"></p>
+                </div>
+
+                <!-- Letzte Einträge (Gewicht & Gesundheit kompakt) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="rounded-2xl border border-stone-200/80 p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-stone-700 flex items-center gap-1.5">
+                                <i data-lucide="scale" class="w-3.5 h-3.5 text-terracotta-600"></i>
+                                <span>Letzte Wiegungen</span>
+                            </span>
+                            <span id="pet-profile-weight-count" class="text-[11px] text-stone-400">0</span>
+                        </div>
+                        <div id="pet-profile-recent-weights" class="space-y-1.5 text-[11px] text-stone-600"></div>
+                    </div>
+
+                    <div class="rounded-2xl border border-stone-200/80 p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-stone-700 flex items-center gap-1.5">
+                                <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-sky-600"></i>
+                                <span>Gesundheit & Impfpass</span>
+                            </span>
+                            <span id="pet-profile-health-count" class="text-[11px] text-stone-400">0</span>
+                        </div>
+                        <div id="pet-profile-recent-health" class="space-y-1.5 text-[11px] text-stone-600"></div>
+                    </div>
+                </div>
+
+                <!-- Aktionsleiste -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100">
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="pet-profile-btn-weigh" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-terracotta-500 hover:bg-terracotta-600 text-white transition shadow-2xs">
+                            <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+                            <span>Jetzt wiegen</span>
+                        </button>
+                        <button type="button" id="pet-profile-btn-edit" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200 transition">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            <span>Bearbeiten</span>
+                        </button>
+                    </div>
+                    <button type="button" onclick="closePetProfileModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-stone-100 transition">
+                        Schließen
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2730,8 +2836,13 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
                 const metaParts = [rabbit.species || 'Kaninchen', rabbit.breed, rabbit.gender, ageText, bdayFormatted].filter(Boolean);
 
                 const avatarHtml = rabbit.photoDataUrl
-                    ? `<img src="${rabbit.photoDataUrl}" alt="${escapeHtml(rabbit.name)}" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 shrink-0 shadow-2xs">`
-                    : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-display font-bold text-lg shrink-0 shadow-2xs" style="background-color: ${rabbit.color || '#5C8364'}">${escapeHtml(rabbit.name.charAt(0).toUpperCase())}</div>`;
+                    ? `<button type="button" onclick="openPetProfileModal('${rabbit.id}')" title="Steckbrief von ${escapeHtml(rabbit.name)} öffnen" class="group relative w-12 h-12 rounded-2xl overflow-hidden border border-stone-200 shrink-0 shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-sage-500">
+                        <img src="${rabbit.photoDataUrl}" alt="${escapeHtml(rabbit.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/20 flex items-center justify-center transition">
+                            <i data-lucide="zoom-in" class="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition"></i>
+                        </span>
+                       </button>`
+                    : `<button type="button" onclick="openPetProfileModal('${rabbit.id}')" title="Steckbrief von ${escapeHtml(rabbit.name)} öffnen" class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-display font-bold text-lg shrink-0 shadow-2xs cursor-pointer hover:opacity-90 transition focus:outline-none focus:ring-2 focus:ring-sage-500" style="background-color: ${rabbit.color || '#5C8364'}">${escapeHtml(rabbit.name.charAt(0).toUpperCase())}</button>`;
 
                 return `
                     <div id="rabbit-card-${rabbit.id}" class="bg-white rounded-2xl p-5 border border-stone-200/70 card-shadow hover:border-stone-300 transition-all duration-300 flex flex-col justify-between">
@@ -2856,6 +2967,124 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
             const input = document.getElementById('weight-grams');
             input.focus();
             input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /**
+         * Öffnet den detaillierten Tier-Steckbrief mit großem Profilfoto
+         */
+        function openPetProfileModal(rabbitId) {
+            const rabbit = (appData.rabbits || []).find(r => r.id === rabbitId);
+            if (!rabbit) return;
+
+            const color = rabbit.color || '#5C8364';
+            const heroEl = document.getElementById('pet-profile-hero');
+            const imgContainer = document.getElementById('pet-profile-image-container');
+
+            if (rabbit.photoDataUrl) {
+                heroEl.style.backgroundColor = '#1c1917';
+                imgContainer.innerHTML = `<img src="${rabbit.photoDataUrl}" alt="${escapeHtml(rabbit.name)}" class="w-full h-full object-contain bg-stone-900">`;
+            } else {
+                heroEl.style.backgroundColor = color;
+                imgContainer.innerHTML = `<span class="font-display font-extrabold text-7xl text-white/90 select-none">${escapeHtml(rabbit.name.charAt(0).toUpperCase())}</span>`;
+            }
+
+            document.getElementById('pet-profile-color-dot').style.backgroundColor = color;
+            document.getElementById('pet-profile-name').textContent = rabbit.name;
+            document.getElementById('pet-profile-subtitle').textContent = [rabbit.species || 'Kaninchen', rabbit.breed].filter(Boolean).join(' • ');
+
+            document.getElementById('pet-profile-species').textContent = rabbit.species || 'Kaninchen';
+            document.getElementById('pet-profile-gender').textContent = rabbit.gender || 'Unbekannt';
+            document.getElementById('pet-profile-breed').textContent = rabbit.breed || '–';
+
+            if (rabbit.birthdate) {
+                const ageStr = calculateAge(rabbit.birthdate);
+                document.getElementById('pet-profile-birth').textContent = ageStr
+                    ? `${formatDateOnly(rabbit.birthdate)} (${ageStr})`
+                    : formatDateOnly(rabbit.birthdate);
+            } else {
+                document.getElementById('pet-profile-birth').textContent = '–';
+            }
+
+            const rWeights = (appData.weights || [])
+                .filter(w => w.rabbitId === rabbit.id)
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            const latest = rWeights[0];
+            document.getElementById('pet-profile-current-weight').textContent = latest
+                ? `${latest.weightGrams} g (${formatDateShort(latest.timestamp)})`
+                : 'Noch keine Wiegung';
+
+            if (rabbit.targetWeight) {
+                document.getElementById('pet-profile-target-weight').textContent = `Ziel: ${rabbit.targetWeight} g`;
+            } else if (rWeights.length >= 2) {
+                const minW = Math.min(...rWeights.map(w => w.weightGrams));
+                const maxW = Math.max(...rWeights.map(w => w.weightGrams));
+                document.getElementById('pet-profile-target-weight').textContent = `${minW}–${maxW} g`;
+            } else {
+                document.getElementById('pet-profile-target-weight').textContent = '–';
+            }
+
+            const notesBox = document.getElementById('pet-profile-notes-box');
+            const notesText = document.getElementById('pet-profile-notes');
+            if (rabbit.notes && rabbit.notes.trim()) {
+                notesText.textContent = rabbit.notes;
+                notesBox.classList.remove('hidden');
+            } else {
+                notesBox.classList.add('hidden');
+            }
+
+            // Letzte 3 Gewichtsmessungen
+            document.getElementById('pet-profile-weight-count').textContent = `${rWeights.length} gesamt`;
+            const recentWeightsEl = document.getElementById('pet-profile-recent-weights');
+            if (rWeights.length === 0) {
+                recentWeightsEl.innerHTML = '<p class="text-stone-400">Noch keine Gewichtseinträge.</p>';
+            } else {
+                recentWeightsEl.innerHTML = rWeights.slice(0, 3).map(w => `
+                    <div class="flex items-center justify-between gap-2 border-b border-stone-100 last:border-b-0 pb-1 last:pb-0">
+                        <span class="truncate">${formatDateShort(w.timestamp)}${w.note ? ' • ' + escapeHtml(w.note) : ''}</span>
+                        <strong class="text-stone-800 shrink-0">${w.weightGrams} g</strong>
+                    </div>
+                `).join('');
+            }
+
+            // Letzte 3 Gesundheitseinträge
+            const rHealth = (appData.healthRecords || [])
+                .filter(h => h.rabbitId === rabbit.id)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            document.getElementById('pet-profile-health-count').textContent = `${rHealth.length} gesamt`;
+            const recentHealthEl = document.getElementById('pet-profile-recent-health');
+            if (rHealth.length === 0) {
+                recentHealthEl.innerHTML = '<p class="text-stone-400">Keine Gesundheitseinträge.</p>';
+            } else {
+                recentHealthEl.innerHTML = rHealth.slice(0, 3).map(h => `
+                    <div class="flex items-center justify-between gap-2 border-b border-stone-100 last:border-b-0 pb-1 last:pb-0">
+                        <span class="truncate"><strong>${escapeHtml(h.type)}:</strong> ${escapeHtml(h.title)}</span>
+                        <span class="text-stone-400 shrink-0">${formatDateOnly(h.date)}</span>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('pet-profile-btn-weigh').onclick = () => {
+                closePetProfileModal();
+                quickSelectRabbit(rabbit.id);
+            };
+            document.getElementById('pet-profile-btn-edit').onclick = () => {
+                closePetProfileModal();
+                openRabbitModal(rabbit.id);
+            };
+
+            const modal = document.getElementById('pet-profile-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closePetProfileModal() {
+            const modal = document.getElementById('pet-profile-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         /**
@@ -4021,6 +4250,10 @@ grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
                     const fsModal = document.getElementById('chart-fullscreen-modal');
                     if (fsModal && !fsModal.classList.contains('hidden')) {
                         closeChartFullscreenModal();
+                    }
+                    const petModal = document.getElementById('pet-profile-modal');
+                    if (petModal && !petModal.classList.contains('hidden')) {
+                        closePetProfileModal();
                     }
                 }
             });
