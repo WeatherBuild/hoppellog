@@ -127,7 +127,7 @@
                     </h1>
 
                     <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                        Erfasse Gewichte grammgenau (auch rückwirkend), erkenne Veränderungen frühzeitig im Verlaufsdiagramm und dokumentiere Impfungen & Medikamente – mit freier Wahl deines Speicherorts.
+                        Erfasse Gewichte grammgenau (auch rückwirkend), erkenne Veränderungen frühzeitig im Verlaufsdiagramm und dokumentiere Impfungen & Medikamente – automatisch synchronisiert auf PC & Smartphone.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -139,7 +139,7 @@
                             <ul class="text-xs text-stone-600 space-y-1.5">
                                 <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-sage-600"></i> Bis zu 2 Tierprofile mit Foto</li>
                                 <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-sage-600"></i> Unbegrenzte Gewichtsmessungen</li>
-                                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-sage-600"></i> Verlaufsdiagramm & JSON-Backup</li>
+                                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-sage-600"></i> Cloud-Sync (PC & Handy) + Backup</li>
                             </ul>
                         </div>
 
@@ -241,18 +241,18 @@
 
         <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center sm:text-left text-xs text-stone-400 border-t border-stone-200/60 flex flex-col sm:flex-row justify-between gap-2">
             <span>© HoppelLog – Kleintier Gewichts- & Gesundheitsverwaltung</span>
-            <span>Lokale & frei wählbare Datenspeicherung</span>
+            <span>Cloud-Synchronisation & JSON-Backup</span>
         </footer>
     </div>
 
     <!-- HAUPT-APP CONTAINER (Sichtbar nach erfolgreicher Anmeldung) -->
     <div id="app-shell" class="hidden min-h-screen flex-col">
 
-    <!-- Top Navigation (Aufgeräumt & klar strukturiert, optimal für Mobilgeräte) -->
+    <!-- Top Navigation (Aufgeräumt & klar strukturiert, optimal für Mobilgeräte inkl. nächster Geburtstag) -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
 
-            <!-- Links: Logo & App-Titel (bleibt auf Handy voll lesbar) -->
+            <!-- Links: Logo & App-Titel -->
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sage-600 text-white flex items-center justify-center shadow-xs shrink-0">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -265,17 +265,23 @@
                 </div>
                 <div>
                     <h1 class="font-display font-bold text-base sm:text-lg text-stone-800 leading-tight whitespace-nowrap">HoppelLog</h1>
-                    <p class="hidden sm:block text-[11px] text-stone-500 whitespace-nowrap">Kleintier Gewichtsverwaltung</p>
+                    <p class="hidden xl:block text-[11px] text-stone-500 whitespace-nowrap">Kleintier Gewichtsverwaltung</p>
                 </div>
             </div>
 
-            <!-- Rechts: Zentrale Aktionen (bricht auf schmalen Smartphones sauber um) -->
+            <!-- Rechts: Zentrale Aktionen -->
             <div class="flex items-center justify-end gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap ml-auto">
-                <!-- Speicherort & Backup -->
-                <button type="button" onclick="openStorageModal()" id="storage-status-badge" title="Speicherort, Backup & Import verwalten" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80 hover:opacity-90 transition cursor-pointer shrink-0">
-                    <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
-                    <span id="status-text" class="hidden md:inline max-w-[170px] truncate">Lokal gespeichert</span>
-                    <span class="md:hidden">Speicher</span>
+                <!-- Nächster Geburtstag Badge (Desktop & Tablet direkt in der Hauptleiste) -->
+                <button type="button" id="header-birthday-badge" onclick="handleHeaderBirthdayClick()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100/80 transition cursor-pointer max-w-[230px] lg:max-w-[300px]">
+                    <i data-lucide="cake" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                    <span id="header-birthday-text" class="truncate"></span>
+                </button>
+
+                <!-- Speicherort & Cloud-Sync -->
+                <button type="button" onclick="openStorageModal()" id="storage-status-badge" title="Cloud-Synchronisation, Speicherort & Backup verwalten" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/80 hover:opacity-90 transition cursor-pointer shrink-0">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                    <span id="status-text" class="hidden md:inline max-w-[160px] truncate">Cloud-Sync aktiv</span>
+                    <span id="mobile-sync-label" class="md:hidden">Sync</span>
                 </button>
 
                 <!-- Tierarzt-PDF -->
@@ -303,6 +309,12 @@
                 </button>
             </div>
         </div>
+
+        <!-- Kompakte Smartphone-Unterzeile für nächsten Geburtstag (< 640px, komplett überlappungsfrei) -->
+        <div id="mobile-header-birthday-bar" onclick="handleHeaderBirthdayClick()" class="hidden sm:hidden border-t border-amber-200/70 bg-amber-50/90 px-3 py-1.5 items-center justify-center gap-1.5 text-[11px] font-medium text-amber-900 cursor-pointer active:bg-amber-100">
+            <i data-lucide="cake" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+            <span id="mobile-header-birthday-text" class="truncate"></span>
+        </div>
     </header>
 
     <!-- Hauptbereich -->
@@ -320,7 +332,7 @@
                         <h2 class="font-display font-bold text-sm sm:text-base text-stone-800">Willkommen bei HoppelLog!</h2>
                     </div>
                     <p class="text-xs text-stone-600 leading-relaxed max-w-3xl">
-                        Lege deine Kleintiere an, erfasse Gewichte (auch rückwirkend) und verfolge den Verlauf im Diagramm. Über <strong>Speicherort</strong> oben kannst du jederzeit ein JSON-Backup laden oder eine eigene Datei verknüpfen.
+                        Lege deine Kleintiere an, erfasse Gewichte (auch rückwirkend) und verfolge den Verlauf im Diagramm. Deine Daten werden automatisch mit deinem Konto synchronisiert – so hast du auf PC und Smartphone immer denselben Stand.
                     </p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -379,7 +391,7 @@
         </section>
 
         <!-- Kleintierprofile Sektion (Aufklappbar + Tierart-Filter, überlappungsfrei auf Mobilgeräten) -->
-        <section class="bg-white rounded-2xl border border-stone-200/70 card-shadow overflow-hidden">
+        <section id="rabbits-section" class="bg-white rounded-2xl border border-stone-200/70 card-shadow overflow-hidden">
             <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <button type="button" onclick="toggleSectionCollapse('rabbits')" class="flex items-center gap-3 text-left min-w-0 flex-1 group">
                     <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
@@ -651,7 +663,7 @@
                                 Entfernen
                             </button>
                         </div>
-                        <p class="text-[11px] text-stone-400">Wird automatisch passend für die JSON-Datei verkleinert.</p>
+                        <p class="text-[11px] text-stone-400">Wird automatisch passend für Cloud-Sync & Backup verkleinert.</p>
                     </div>
                 </div>
 
@@ -737,17 +749,17 @@
         </div>
     </div>
 
-    <!-- MODAL 2: Speicherort, Backup & Import -->
+    <!-- MODAL 2: Cloud-Sync, Speicherort & Backup -->
     <div id="storage-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-stone-100 my-auto space-y-5">
             <div class="flex items-center justify-between border-b border-stone-100 pb-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
-                        <i data-lucide="hard-drive" class="w-5 h-5"></i>
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i data-lucide="cloud-check" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="font-display font-bold text-lg text-stone-800">Speicherort, Backup & Smartphone-App</h3>
-                        <p class="text-xs text-stone-500">Lege fest, wo deine Daten gespeichert werden oder erstelle eine Sicherung</p>
+                        <h3 class="font-display font-bold text-lg text-stone-800">Cloud-Sync, Speicherort & Backup</h3>
+                        <p class="text-xs text-stone-500">Automatische Synchronisation zwischen PC & Smartphone + manuelles Backup</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeStorageModal()" class="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
@@ -755,11 +767,28 @@
                 </button>
             </div>
 
+            <!-- Cloud-Synchronisation Status & Manueller Abgleich -->
+            <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                    <h4 class="font-bold text-xs text-emerald-900 flex items-center gap-1.5">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Automatische Cloud-Synchronisation (PC & Smartphone)</span>
+                    </h4>
+                    <p id="cloud-sync-detail-text" class="text-[11px] text-emerald-800 leading-relaxed">
+                        Alle Änderungen werden automatisch mit deinem Konto synchronisiert, sodass du auf allen Geräten denselben Stand siehst.
+                    </p>
+                </div>
+                <button type="button" onclick="manualCloudSyncNow()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-2xs shrink-0">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    <span>Jetzt synchronisieren</span>
+                </button>
+            </div>
+
             <!-- Schnell-Backup & Import -->
             <div class="rounded-2xl bg-stone-50 border border-stone-200/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h4 class="font-bold text-xs text-stone-800">Manuelle Datensicherung (JSON)</h4>
-                    <p class="text-[11px] text-stone-500 mt-0.5">Sichere deine Datenbank als Datei oder lade eine bestehende Sicherung.</p>
+                    <h4 class="font-bold text-xs text-stone-800">Zusätzliche Datensicherung (JSON-Datei)</h4>
+                    <p class="text-[11px] text-stone-500 mt-0.5">Exportiere jederzeit eine lokale Kopie oder stelle eine Sicherung wieder her.</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <button type="button" onclick="exportJsonBackup()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 transition shadow-2xs">
@@ -778,30 +807,27 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     <div class="rounded-2xl border border-stone-200 p-4 flex flex-col justify-between space-y-3 bg-stone-50/60">
                         <div class="space-y-1.5">
-                            <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
-                                <i data-lucide="folder-open" class="w-4 h-4"></i>
+                            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="cloud" class="w-4 h-4"></i>
                             </div>
-                            <h4 class="font-bold text-stone-800 text-sm">1. Eigene JSON-Datei</h4>
-                            <p class="text-stone-500 leading-relaxed">Speichere direkt in einen Ordner deiner Wahl (z. B. PC, USB-Stick, Netzlaufwerk, iCloud Drive, Google Drive oder OneDrive).</p>
-                            <p class="text-[11px] text-sky-800 bg-sky-50 border border-sky-200/80 rounded-xl p-2 leading-snug">
-                                <strong>Wichtiger Hinweis:</strong> Direktes Überschreiben klappt aus Browser-Sicherheitsgründen nur in <strong>Chrome, Edge & Opera</strong> auf dem Desktop, wenn die App über <strong>https://</strong> im eigenen Tab läuft (nicht bei lokalem Doppelklick <code class="bg-white/80 px-1 rounded">file://</code>, in Vorschau-Fenstern, Safari/Firefox oder auf Smartphones). Nutze sonst einfach <strong>„Backup laden“</strong> & <strong>„Datei importieren“</strong>.
-                            </p>
+                            <h4 class="font-bold text-stone-800 text-sm">1. Konto-Cloud + Offline-Cache (Standard)</h4>
+                            <p class="text-stone-500 leading-relaxed">Speichert automatisch in deinem HoppelLog-Konto (Supabase) und lokal als schnellen Offline-Cache. Ideal für den nahtlosen Wechsel zwischen PC & Smartphone.</p>
                         </div>
-                        <button type="button" id="btn-link-file" onclick="closeStorageModal(); linkLocalJsonFile();" class="w-full py-2 px-3 rounded-xl font-semibold bg-sky-600 hover:bg-sky-700 text-white transition">
-                            Ordner / Datei wählen
+                        <button type="button" onclick="switchToLocalDeviceStorage()" class="w-full py-2 px-3 rounded-xl font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                            Cloud-Sync verwenden
                         </button>
                     </div>
 
                     <div class="rounded-2xl border border-stone-200 p-4 flex flex-col justify-between space-y-3 bg-stone-50/60">
                         <div class="space-y-1.5">
-                            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                                <i data-lucide="folder-open" class="w-4 h-4"></i>
                             </div>
-                            <h4 class="font-bold text-stone-800 text-sm">2. Lokal auf Gerät</h4>
-                            <p class="text-stone-500 leading-relaxed">Funktioniert in allen Browsern sowie auf Smartphones & Tablets ohne Extra-Einrichtung. Alle Daten bleiben privat auf diesem Gerät (Backup jederzeit möglich).</p>
+                            <h4 class="font-bold text-stone-800 text-sm">2. Zusätzlich in eigene JSON-Datei</h4>
+                            <p class="text-stone-500 leading-relaxed">Schreibt zusätzlich bei jeder Änderung direkt in eine lokale Datei auf deinem Desktop (Chrome, Edge & Opera über https://).</p>
                         </div>
-                        <button type="button" onclick="switchToLocalDeviceStorage()" class="w-full py-2 px-3 rounded-xl font-semibold bg-amber-600 hover:bg-amber-700 text-white transition">
-                            Lokal speichern
+                        <button type="button" id="btn-link-file" onclick="closeStorageModal(); linkLocalJsonFile();" class="w-full py-2 px-3 rounded-xl font-semibold bg-sky-600 hover:bg-sky-700 text-white transition">
+                            Ordner / Datei verknüpfen
                         </button>
                     </div>
                 </div>
@@ -813,7 +839,7 @@
                         <h4 class="font-bold text-xs text-sage-900">Als App auf dem Smartphone installieren (Android & iPhone)</h4>
                     </div>
                     <p class="text-xs text-sage-800 leading-relaxed">
-                        Öffne diese Seite im Smartphone-Browser und tippe im Browser-Menü auf <strong>„Zum Startbildschirm hinzufügen“</strong> bzw. <strong>„App installieren“</strong>. HoppelLog startet danach im Vollbild wie eine eigene App auf deinem Handy.
+                        Öffne diese Seite im Smartphone-Browser, melde dich mit deinem Konto an und tippe im Browser-Menü auf <strong>„Zum Startbildschirm hinzufügen“</strong> bzw. <strong>„App installieren“</strong>.
                     </p>
                 </div>
             </div>
@@ -971,8 +997,8 @@
 
             <div class="space-y-3 text-xs text-stone-600 leading-relaxed">
                 <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-4 space-y-1">
-                    <h4 class="font-bold text-sm text-stone-800">1. Wo werden meine Daten gespeichert?</h4>
-                    <p>Alle Daten bleiben unter deiner vollen Kontrolle: Standardmäßig direkt lokal im Browser deines Geräts. Über den <strong>Speicherort</strong>-Button in der oberen Leiste kannst du in unterstützten Desktop-Browsern (Chrome, Edge, Opera über HTTPS) eine eigene JSON-Datei verknüpfen oder in jedem Browser manuelle Backups exportieren und importieren.</p>
+                    <h4 class="font-bold text-sm text-stone-800">1. Automatische Synchronisation (PC & Smartphone)</h4>
+                    <p>Deine Tierprofile, Gewichtsmessungen und Gesundheitseinträge werden automatisch in deinem HoppelLog-Konto gespeichert und zusätzlich lokal im Browser zwischengespeichert. Wenn du dich auf deinem Handy mit derselben E-Mail-Adresse anmeldest, stehen dir sofort alle aktuellen Daten bereit. Zusätzlich kannst du jederzeit über <strong>Cloud-Sync / Speicherort</strong> ein JSON-Backup exportieren.</p>
                 </div>
 
                 <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-4 space-y-1">
@@ -1042,13 +1068,13 @@
                 <div>
                     <h4 class="font-bold text-sm text-stone-800 mb-1">Kontakt</h4>
                     <p>
-                        E-Mail: <a href="mailto:weatherbuildadmin@gmail.com" class="text-sage-700 underline">weatherbuildadmin@gmail.com</a><br>                        
+                        E-Mail: <a href="mailto:weatherbuildadmin@gmail.com" class="text-sage-700 underline">weatherbuildadmin@gmail.com</a>
                     </p>
                 </div>
 
                 <div>
                     <h4 class="font-bold text-sm text-stone-800 mb-1">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h4>
-                    <p>Patrick Jeretzky, Am Bürgelgrund 4 35321 Laubach</p>
+                    <p>Patrick Jeretzky, Am Bürgelgrund 4, 35321 Laubach</p>
                 </div>
 
                 <div>
@@ -1060,13 +1086,13 @@
             <!-- Tab: Datenschutz -->
             <div id="legal-content-privacy" class="hidden space-y-3 text-xs text-stone-600 leading-relaxed max-h-80 overflow-y-auto pr-1">
                 <div>
-                    <h4 class="font-bold text-sm text-stone-800 mb-1">1. Grundsatz der Datensparsamkeit</h4>
-                    <p>HoppelLog ist so konzipiert, dass deine Tier-, Gewichts- und Gesundheitsdaten standardmäßig ausschließlich lokal im Speicher deines eigenen Browsers (<code class="bg-stone-100 px-1 rounded">localStorage</code>) oder in einer von dir selbst gewählten JSON-Datei gespeichert werden.</p>
+                    <h4 class="font-bold text-sm text-stone-800 mb-1">1. Verantwortlicher & Zweck der Datenverarbeitung</h4>
+                    <p>Verantwortlicher im Sinne der DSGVO ist Patrick Jeretzky (Kontaktdaten siehe Impressum). HoppelLog verarbeitet personenbezogene Daten ausschließlich, um die Anmeldung, die Verwaltung des Nutzerkontos sowie die geräteübergreifende Synchronisation deiner Tier-, Gewichts- und Gesundheitsdaten bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO).</p>
                 </div>
 
                 <div>
-                    <h4 class="font-bold text-sm text-stone-800 mb-1">2. Benutzerkonten (Supabase Cloud-Auth)</h4>
-                    <p>Sofern die zentrale Benutzerverwaltung aktiviert ist, werden E-Mail-Adresse, ein kryptografischer Passwort-Hash (SHA-256) sowie der Tarifstatus (Free/Pro) in einer PostgreSQL-Datenbank (Supabase) gespeichert, um Anmeldung und Tarif-Freischaltung zu ermöglichen.</p>
+                    <h4 class="font-bold text-sm text-stone-800 mb-1">2. Benutzerkonten & Cloud-Synchronisation (Supabase)</h4>
+                    <p>Für die Registrierung, Anmeldung und Synchronisation zwischen deinen Endgeräten (PC, Smartphone, Tablet) werden deine E-Mail-Adresse, ein kryptografischer Passwort-Hash (SHA-256), dein Tarifstatus (Free/Pro) sowie die von dir eingegebenen Tier-, Gewichts- und Gesundheitsdaten (inklusive optional hochgeladener Tierfotos) verschlüsselt übertragen und in einer PostgreSQL-Datenbank (Supabase) gespeichert. Zusätzlich wird eine lokale Kopie im Browser-Speicher (<code class="bg-stone-100 px-1 rounded">localStorage</code>) deines Geräts als Offline-Cache vorgehalten.</p>
                 </div>
 
                 <div>
@@ -1076,7 +1102,7 @@
 
                 <div>
                     <h4 class="font-bold text-sm text-stone-800 mb-1">4. Deine Rechte & Datenlöschung</h4>
-                    <p>Du kannst deine in der App gespeicherten Daten jederzeit selbstständig über <strong>Backup laden</strong> exportieren, bearbeiten oder über <strong>Datenbank leeren</strong> bzw. durch Löschen deiner Browserdaten vollständig entfernen.</p>
+                    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Datenübertragbarkeit deiner gespeicherten Daten. Du kannst deine Tierdaten jederzeit selbstständig über <strong>Backup laden</strong> als JSON-Datei exportieren oder über <strong>Datenbank leeren</strong> entfernen. Zur vollständigen Löschung deines Benutzerkontos genügt eine formlose E-Mail an <a href="mailto:weatherbuildadmin@gmail.com" class="text-sage-700 underline">weatherbuildadmin@gmail.com</a>.</p>
                 </div>
             </div>
 
@@ -1166,7 +1192,7 @@
         </div>
     </div>
 
-    <!-- MODAL 9: Zentrale Cloud-Benutzerdatenbank (Supabase) Konfiguration -->
+    <!-- MODAL 9: Zentrale Cloud-Datenbank (Supabase) Konfiguration & SQL -->
     <div id="cloud-config-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-stone-100 my-auto space-y-5">
             <div class="flex items-center justify-between border-b border-stone-100 pb-4">
@@ -1175,8 +1201,8 @@
                         <i data-lucide="cloud" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="font-display font-bold text-lg text-stone-800">Zentrale Benutzerdatenbank (Supabase)</h3>
-                        <p class="text-xs text-stone-500">Verbinde HoppelLog mit deinem kostenlosen Supabase-Projekt</p>
+                        <h3 class="font-display font-bold text-lg text-stone-800">Zentrale Cloud-Datenbank (Supabase)</h3>
+                        <p class="text-xs text-stone-500">Benutzerkonten & geräteübergreifende Tierdaten-Synchronisation</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeCloudConfigModal()" class="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
@@ -1186,7 +1212,7 @@
 
             <form onsubmit="saveCloudConfig(event)" class="space-y-4">
                 <div class="rounded-2xl bg-sky-50/70 border border-sky-200/80 p-3.5 text-xs text-sky-900 leading-relaxed">
-                    Hier sind deine <strong>Supabase Project URL</strong> und der <strong>Publishable Key</strong> hinterlegt. Neue Nutzer starten automatisch im <strong>Free</strong>-Tarif und können von dir in Supabase (Tabelle <code class="bg-white px-1 rounded">hoppellog_users</code> → Spalte <code class="bg-white px-1 rounded">plan = 'pro'</code> / <code class="bg-white px-1 rounded">is_admin = true</code>) oder über deinen Admin-Bereich freigeschaltet werden.
+                    Damit sowohl die <strong>Benutzerkonten</strong> (<code class="bg-white px-1 rounded">hoppellog_users</code>) als auch die <strong>Tierdaten</strong> (<code class="bg-white px-1 rounded">hoppellog_user_data</code>) zwischen PC und Smartphone synchronisiert werden, führe bitte einmalig das untenstehende SQL-Skript in deinem Supabase SQL-Editor aus.
                 </div>
 
                 <div>
@@ -1199,12 +1225,13 @@
                     <input type="text" id="cfg-supabase-key" placeholder="sb_publishable_... oder eyJhbGciOi..." class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-xs text-stone-800 focus:border-sage-500 focus:outline-none">
                 </div>
 
-                <details class="group rounded-2xl border border-stone-200 p-3.5 bg-stone-50/50">
+                <details open class="group rounded-2xl border border-stone-200 p-3.5 bg-stone-50/50">
                     <summary class="cursor-pointer text-xs font-bold text-stone-700 flex items-center justify-between">
-                        <span>SQL-Befehl für deine Supabase-Tabelle anzeigen (1x kopieren & ausführen)</span>
+                        <span>SQL-Befehl für Konten & Cloud-Sync (1x in Supabase SQL Editor ausführen)</span>
                         <i data-lucide="chevron-down" class="w-4 h-4 text-stone-400 group-open:rotate-180 transition"></i>
                     </summary>
-                    <pre class="mt-3 bg-stone-900 text-stone-100 p-3 rounded-xl text-[11px] font-mono overflow-x-auto leading-relaxed select-all">create table if not exists public.hoppellog_users (
+                    <pre class="mt-3 bg-stone-900 text-stone-100 p-3 rounded-xl text-[11px] font-mono overflow-x-auto leading-relaxed select-all">-- 1. Benutzerkonten
+create table if not exists public.hoppellog_users (
   id uuid primary key default gen_random_uuid(),
   email text unique not null,
   password_hash text not null,
@@ -1219,8 +1246,22 @@ create policy "Allow public read/write for app auth"
 on public.hoppellog_users for all
 using (true) with check (true);
 
+-- 2. Cloud-Synchronisation der Tierdaten (PC & Smartphone)
+create table if not exists public.hoppellog_user_data (
+  user_id text primary key,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.hoppellog_user_data enable row level security;
+
+create policy "Allow public read/write for app user data"
+on public.hoppellog_user_data for all
+using (true) with check (true);
+
 grant usage on schema public to anon, authenticated;
-grant all on table public.hoppellog_users to anon, authenticated;</pre>
+grant all on table public.hoppellog_users to anon, authenticated;
+grant all on table public.hoppellog_user_data to anon, authenticated;</pre>
                 </details>
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-stone-100">
@@ -1321,14 +1362,15 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
             lastUpdated: null
         };
 
-        let storageMode = 'local'; // 'file_handle' | 'local'
+        let storageMode = 'cloud'; // 'cloud' | 'file_handle' | 'local'
+        let cloudSyncState = 'idle'; // 'syncing' | 'synced' | 'offline' | 'local_only'
         let localFileHandle = null;
         let chartInstance = null;
         let fullscreenChartInstance = null;
         let currentChartRange = 'all';
         let pendingConfirmCallback = null;
         let currentRabbitPhotoDataUrl = null;
-        let preferredStorageMode = localStorage.getItem(PREFERRED_MODE_KEY) || 'local';
+        let preferredStorageMode = localStorage.getItem(PREFERRED_MODE_KEY) || 'cloud';
 
         function normalizeSupabaseUrl(rawUrl) {
             return String(rawUrl || '')
@@ -1605,7 +1647,7 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
                     };
                 }
 
-                completeUserSignIn(foundUser);
+                await completeUserSignIn(foundUser);
                 showToast(`Willkommen zurück, ${foundUser.email}!`, 'success');
             } catch (err) {
                 console.error('Login-Fehler:', err);
@@ -1682,7 +1724,7 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
                     };
                 }
 
-                completeUserSignIn(createdUser);
+                await completeUserSignIn(createdUser);
                 showToast('Konto erstellt! 2 Beispiel-Kaninchen wurden zum Testen angelegt.', 'success');
             } catch (err) {
                 console.error('Registrierungsfehler:', err);
@@ -1692,10 +1734,10 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
             }
         }
 
-        function completeUserSignIn(user) {
+        async function completeUserSignIn(user) {
             currentUser = user;
             localFileHandle = null;
-            storageMode = 'local';
+            storageMode = isCloudAuthEnabled() ? 'cloud' : 'local';
             localStorage.setItem(SESSION_USER_KEY, JSON.stringify(user));
 
             document.getElementById('launch-screen').classList.add('hidden');
@@ -1706,12 +1748,14 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
             updateAccountUI();
             loadFromLocalStorage();
             renderAll();
-            updateStorageBadge('local');
 
             if (!localStorage.getItem(QUICKSTART_DISMISSED_KEY)) {
                 document.getElementById('quickstart-banner').classList.remove('hidden');
             }
             if (window.lucide) lucide.createIcons();
+
+            // Cloud-Daten aus Supabase abrufen und mit lokalem Cache abgleichen
+            await syncFromCloudOnLogin();
         }
 
         function logoutUser() {
@@ -1966,10 +2010,12 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
 
             try {
                 await supabaseUsersRequest('hoppellog_users?select=id&limit=1');
+                await supabaseUsersRequest('hoppellog_user_data?select=user_id&limit=1');
                 closeCloudConfigModal();
                 updateAccountUI();
                 refreshAdminUsersList();
-                showToast('Supabase-Verbindung erfolgreich getestet & gespeichert!', 'success');
+                await syncFromCloudOnLogin();
+                showToast('Supabase Konten & Cloud-Sync erfolgreich getestet!', 'success');
             } catch (err) {
                 showToast(`Supabase-Test fehlgeschlagen (${err.message})`, 'error');
             }
@@ -2041,9 +2087,15 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
             };
         }
 
+        function hasOnlyInitialSampleData(dataObj) {
+            if (!dataObj || !Array.isArray(dataObj.rabbits)) return false;
+            if (dataObj.rabbits.length === 0) return true;
+            return dataObj.rabbits.every(r => String(r.id || '').startsWith('sample_rab_')) &&
+                (dataObj.weights || []).every(w => String(w.id || '').startsWith('sw_'));
+        }
+
         /**
-         * Lädt Daten aus dem lokalen Browser-Speicher (LocalStorage)
-         * Legt bei Erstanmeldung oder leerem Bestand (sofern nicht manuell geleert) die 2 Beispiel-Kaninchen an.
+         * Lädt Daten aus dem lokalen Browser-Cache (LocalStorage)
          */
         function loadFromLocalStorage() {
             const storageKey = getActiveStorageKey();
@@ -2076,7 +2128,100 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
         }
 
         /**
-         * Speichert den aktuellen Stand in LocalStorage und optional in eine verknüpfte JSON-Datei
+         * Cloud-Synchronisation (Supabase Tabelle hoppellog_user_data)
+         */
+        async function pushUserDataToCloud() {
+            if (!currentUser || !currentUser.id || !isCloudAuthEnabled()) return false;
+            updateStorageBadge('syncing');
+            try {
+                const payload = {
+                    user_id: String(currentUser.id),
+                    data: {
+                        rabbits: appData.rabbits || [],
+                        weights: appData.weights || [],
+                        healthRecords: appData.healthRecords || [],
+                        lastUpdated: appData.lastUpdated || new Date().toISOString()
+                    },
+                    updated_at: appData.lastUpdated || new Date().toISOString()
+                };
+
+                await supabaseUsersRequest('hoppellog_user_data?on_conflict=user_id', {
+                    method: 'POST',
+                    headers: {
+                        'Prefer': 'resolution=merge-duplicates,return=minimal'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                cloudSyncState = 'synced';
+                updateStorageBadge(storageMode === 'file_handle' ? 'file_handle' : 'cloud', localFileHandle ? localFileHandle.name : '');
+                return true;
+            } catch (err) {
+                console.warn('Cloud-Sync Push Hinweis:', err.message);
+                cloudSyncState = 'offline';
+                updateStorageBadge(storageMode === 'file_handle' ? 'file_handle' : 'offline', localFileHandle ? localFileHandle.name : '');
+                return false;
+            }
+        }
+
+        async function syncFromCloudOnLogin(showFeedback = false) {
+            if (!currentUser || !currentUser.id || !isCloudAuthEnabled()) {
+                updateStorageBadge(storageMode === 'file_handle' ? 'file_handle' : 'local', localFileHandle ? localFileHandle.name : '');
+                return;
+            }
+
+            updateStorageBadge('syncing');
+            try {
+                const rows = await supabaseUsersRequest(`hoppellog_user_data?user_id=eq.${encodeURIComponent(String(currentUser.id))}&select=data,updated_at`);
+
+                if (rows && rows.length > 0 && rows[0].data) {
+                    const cloudObj = rows[0].data;
+                    const cloudUpdated = new Date(rows[0].updated_at || cloudObj.lastUpdated || 0).getTime();
+                    const localUpdated = new Date(appData.lastUpdated || 0).getTime();
+                    const localIsOnlySample = hasOnlyInitialSampleData(appData);
+                    const cloudHasRealData = !hasOnlyInitialSampleData(cloudObj) || (Array.isArray(cloudObj.rabbits) && cloudObj.rabbits.length > 0);
+
+                    if ((localIsOnlySample && cloudHasRealData) || cloudUpdated >= localUpdated) {
+                        appData = {
+                            rabbits: Array.isArray(cloudObj.rabbits) ? cloudObj.rabbits : [],
+                            weights: Array.isArray(cloudObj.weights) ? cloudObj.weights : [],
+                            healthRecords: Array.isArray(cloudObj.healthRecords) ? cloudObj.healthRecords : [],
+                            initialized: true,
+                            lastUpdated: rows[0].updated_at || cloudObj.lastUpdated || new Date().toISOString()
+                        };
+                        localStorage.setItem(getActiveStorageKey(), JSON.stringify(appData, null, 2));
+                        if ((appData.rabbits || []).length > 0) {
+                            localStorage.removeItem(`${USER_CLEARED_KEY}_${currentUser.id}`);
+                        }
+                        renderAll();
+                    } else if (localUpdated > cloudUpdated) {
+                        await pushUserDataToCloud();
+                    }
+                } else {
+                    await pushUserDataToCloud();
+                }
+
+                cloudSyncState = 'synced';
+                updateStorageBadge(storageMode === 'file_handle' ? 'file_handle' : 'cloud', localFileHandle ? localFileHandle.name : '');
+                if (showFeedback) {
+                    showToast('Daten erfolgreich mit der Cloud synchronisiert!', 'success');
+                }
+            } catch (err) {
+                console.warn('Cloud-Sync Pull Hinweis:', err.message);
+                cloudSyncState = 'offline';
+                updateStorageBadge(storageMode === 'file_handle' ? 'file_handle' : 'offline', localFileHandle ? localFileHandle.name : '');
+                if (showFeedback) {
+                    showToast('Cloud-Sync aktuell nicht erreichbar (Tabelle hoppellog_user_data prüfen). Lokal gesichert.', 'info');
+                }
+            }
+        }
+
+        async function manualCloudSyncNow() {
+            await syncFromCloudOnLogin(true);
+        }
+
+        /**
+         * Speichert den aktuellen Stand lokal, synchronisiert in die Cloud und schreibt optional in eine verknüpfte JSON-Datei
          */
         async function saveData() {
             appData.initialized = true;
@@ -2092,6 +2237,10 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
                 console.error('LocalStorage Speicherfehler:', e);
             }
 
+            if (isCloudAuthEnabled() && currentUser) {
+                await pushUserDataToCloud();
+            }
+
             if (storageMode === 'file_handle' && localFileHandle) {
                 try {
                     const writable = await localFileHandle.createWritable();
@@ -2099,7 +2248,7 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
                     await writable.close();
                 } catch (err) {
                     console.error('Fehler beim Schreiben in lokale Datei:', err);
-                    showToast('Konnte nicht in verknüpfte Datei schreiben. Lokal gesichert.', 'error');
+                    showToast('Konnte nicht in verknüpfte Datei schreiben. Lokal & Cloud gesichert.', 'error');
                 }
             }
         }
@@ -2108,15 +2257,136 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
             const badge = document.getElementById('storage-status-badge');
             const dot = document.getElementById('status-dot');
             const text = document.getElementById('status-text');
+            const mobileLabel = document.getElementById('mobile-sync-label');
+            if (!badge || !dot || !text) return;
 
-            if (mode === 'file_handle') {
+            if (mode === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200 hover:opacity-90 transition cursor-pointer shrink-0';
+                dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-ping shrink-0';
+                text.textContent = 'Synchronisiere...';
+                if (mobileLabel) mobileLabel.textContent = 'Sync...';
+            } else if (mode === 'cloud') {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/80 hover:opacity-90 transition cursor-pointer shrink-0';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+                text.textContent = 'Cloud-Sync aktiv';
+                if (mobileLabel) mobileLabel.textContent = 'Sync';
+            } else if (mode === 'file_handle') {
                 badge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200 hover:opacity-90 transition cursor-pointer shrink-0';
                 dot.className = 'w-2 h-2 rounded-full bg-sky-500 shrink-0';
-                text.textContent = `Datei: ${extraLabel || 'kaninchen_daten.json'}`;
+                text.textContent = `Cloud + ${extraLabel || 'Datei.json'}`;
+                if (mobileLabel) mobileLabel.textContent = 'Datei';
+            } else if (mode === 'offline') {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80 hover:opacity-90 transition cursor-pointer shrink-0';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+                text.textContent = 'Lokal (Offline-Cache)';
+                if (mobileLabel) mobileLabel.textContent = 'Lokal';
             } else {
                 badge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80 hover:opacity-90 transition cursor-pointer shrink-0';
                 dot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
                 text.textContent = 'Lokal gespeichert';
+                if (mobileLabel) mobileLabel.textContent = 'Lokal';
+            }
+        }
+
+        /**
+         * Berechnet den nächsten anstehenden Tier-Geburtstag (inkl. mehrerer Tiere am selben Tag)
+         */
+        function getNextUpcomingBirthdays() {
+            const rabbits = (appData.rabbits || []).filter(r => r.birthdate && /^\d{4}-\d{2}-\d{2}$/.test(r.birthdate));
+            if (rabbits.length === 0) return null;
+
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const currentYear = today.getFullYear();
+
+            const enriched = rabbits.map(r => {
+                const [birthYear, monthStr, dayStr] = r.birthdate.split('-').map(Number);
+                let nextDate = new Date(currentYear, monthStr - 1, dayStr);
+                // Falls 29. Feb in einem Nicht-Schaltjahr auf 1. März springt, auf 28. Feb legen
+                if (monthStr === 2 && dayStr === 29 && nextDate.getMonth() !== 1) {
+                    nextDate = new Date(currentYear, 1, 28);
+                }
+                if (nextDate < today) {
+                    const nextYear = currentYear + 1;
+                    nextDate = new Date(nextYear, monthStr - 1, dayStr);
+                    if (monthStr === 2 && dayStr === 29 && nextDate.getMonth() !== 1) {
+                        nextDate = new Date(nextYear, 1, 28);
+                    }
+                }
+                const diffDays = Math.round((nextDate - today) / (1000 * 60 * 60 * 24));
+                const turningAge = nextDate.getFullYear() - birthYear;
+                return {
+                    rabbit: r,
+                    nextDate,
+                    diffDays,
+                    turningAge,
+                    dateFormatted: nextDate.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+                    shortDateFormatted: nextDate.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })
+                };
+            });
+
+            enriched.sort((a, b) => a.diffDays - b.diffDays);
+            const minDays = enriched[0].diffDays;
+            const sameDayEntries = enriched.filter(item => item.diffDays === minDays);
+
+            return {
+                diffDays: minDays,
+                dateFormatted: sameDayEntries[0].dateFormatted,
+                shortDateFormatted: sameDayEntries[0].shortDateFormatted,
+                entries: sameDayEntries
+            };
+        }
+
+        function renderHeaderBirthday() {
+            const desktopBadge = document.getElementById('header-birthday-badge');
+            const desktopText = document.getElementById('header-birthday-text');
+            const mobileBar = document.getElementById('mobile-header-birthday-bar');
+            const mobileText = document.getElementById('mobile-header-birthday-text');
+
+            if (!desktopBadge || !desktopText || !mobileBar || !mobileText) return;
+
+            const info = getNextUpcomingBirthdays();
+            if (!info) {
+                desktopBadge.classList.add('hidden');
+                mobileBar.classList.add('hidden');
+                mobileBar.classList.remove('flex');
+                return;
+            }
+
+            const namesList = info.entries.map(e => {
+                const ageSuffix = e.turningAge > 0 ? ` (${e.turningAge} J.)` : '';
+                return `${e.rabbit.name}${ageSuffix}`;
+            });
+            const namesCombined = namesList.length > 1
+                ? namesList.slice(0, -1).join(', ') + ' & ' + namesList[namesList.length - 1]
+                : namesList[0];
+
+            let whenLabel = '';
+            if (info.diffDays === 0) {
+                whenLabel = `Heute (${info.shortDateFormatted}.)`;
+            } else if (info.diffDays === 1) {
+                whenLabel = `Morgen (${info.shortDateFormatted}.)`;
+            } else {
+                whenLabel = `${info.dateFormatted} (in ${info.diffDays} T.)`;
+            }
+
+            const fullText = `${namesCombined} • ${whenLabel}`;
+            desktopText.textContent = fullText;
+            desktopBadge.title = `Nächster Geburtstag: ${fullText} – Klicken, um Tierprofile anzuzeigen`;
+            desktopBadge.classList.remove('hidden');
+
+            mobileText.textContent = `Geburtstag: ${fullText}`;
+            mobileBar.classList.remove('hidden');
+            mobileBar.classList.add('flex');
+        }
+
+        function handleHeaderBirthdayClick() {
+            if (!sectionExpandedState.rabbits) {
+                toggleSectionCollapse('rabbits');
+            }
+            const rabbitsSec = document.getElementById('rabbits-section');
+            if (rabbitsSec) {
+                rabbitsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         }
 
@@ -2218,7 +2488,7 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
                     await saveData();
                     renderAll();
                     closeStorageModal();
-                    showToast(`${appData.rabbits.length} Tiere und ${appData.weights.length} Messungen importiert!`, 'success');
+                    showToast(`${appData.rabbits.length} Tiere und ${appData.weights.length} Messungen importiert & synchronisiert!`, 'success');
                 } catch (err) {
                     showToast('Fehler: Die ausgewählte Datei ist keine gültige HoppelLog-JSON.', 'error');
                 }
@@ -2232,6 +2502,7 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
          */
         function renderAll() {
             updatePlanLimitPill();
+            renderHeaderBirthday();
             renderKPIs();
             renderRabbitsGrid();
             populateRabbitSelects();
@@ -2422,7 +2693,8 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
                     : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-display font-bold text-lg shrink-0" style="background-color: ${rabbit.color || '#5C8364'}">${escapeHtml(rabbit.name.charAt(0).toUpperCase())}</div>`;
 
                 const ageText = rabbit.birthdate ? calculateAgeLabel(rabbit.birthdate) : '';
-                const metaParts = [rabbit.species || 'Kaninchen', rabbit.breed, rabbit.gender, ageText].filter(Boolean);
+                const bdayBadge = rabbit.birthdate ? `Geb. ${formatDateOnly(rabbit.birthdate)}` : '';
+                const metaParts = [rabbit.species || 'Kaninchen', rabbit.breed, rabbit.gender, ageText, bdayBadge].filter(Boolean);
 
                 return `
                     <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/70 card-shadow flex flex-col justify-between space-y-3 hover:border-stone-300 transition min-w-0">
@@ -3198,6 +3470,7 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
 
             await saveData();
             closeHealthModal();
+            renderKPIs();
             renderHealthRecords();
             showToast('Gesundheitseintrag gespeichert!', 'success');
         }
@@ -3209,6 +3482,7 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
                 async () => {
                     appData.healthRecords = (appData.healthRecords || []).filter(h => h.id !== healthId);
                     await saveData();
+                    renderKPIs();
                     renderHealthRecords();
                     showToast('Eintrag gelöscht.', 'info');
                 }
@@ -3409,6 +3683,10 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
          */
         function openStorageModal() {
             const modal = document.getElementById('storage-modal');
+            const detailEl = document.getElementById('cloud-sync-detail-text');
+            if (detailEl && appData.lastUpdated) {
+                detailEl.textContent = `Letzte Aktualisierung: ${formatDateTime(appData.lastUpdated)}. Deine Tier- und Gewichtsdaten bleiben auf PC & Smartphone automatisch synchron.`;
+            }
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             if (window.lucide) lucide.createIcons();
@@ -3420,14 +3698,13 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
             modal.classList.remove('flex');
         }
 
-        function switchToLocalDeviceStorage() {
-            storageMode = 'local';
+        async function switchToLocalDeviceStorage() {
+            storageMode = isCloudAuthEnabled() ? 'cloud' : 'local';
             localFileHandle = null;
-            localStorage.setItem(PREFERRED_MODE_KEY, 'local');
-            updateStorageBadge('local');
-            saveData();
+            localStorage.setItem(PREFERRED_MODE_KEY, storageMode);
+            await saveData();
             closeStorageModal();
-            showToast('Speicherort auf "Lokal auf diesem Gerät" umgestellt.', 'success');
+            showToast(isCloudAuthEnabled() ? 'Cloud-Synchronisation + Offline-Cache aktiv.' : 'Speicherort auf "Lokal auf diesem Gerät" umgestellt.', 'success');
         }
 
         /**
@@ -3453,7 +3730,7 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
         function openClearConfirmModal() {
             openConfirmModal(
                 'Gesamte Datenbank leeren?',
-                'Alle deine Tierprofile, Gewichtsmessungen und Gesundheitseinträge werden unwiderruflich gelöscht.',
+                'Alle deine Tierprofile, Gewichtsmessungen und Gesundheitseinträge werden unwiderruflich gelöscht (auch in der Cloud-Synchronisation).',
                 async () => {
                     appData = {
                         rabbits: [],
@@ -3608,7 +3885,7 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
         /**
          * App-Initialisierung beim Laden der Seite
          */
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             setWeightDateNow();
 
             const confirmBtn = document.getElementById('confirm-action-btn');
@@ -3636,12 +3913,19 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
                 }
             });
 
+            // Bei Rückkehr zum Browser-Tab (z. B. Wechsel Handy <-> PC) automatisch neuesten Stand abrufen
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible' && currentUser && isCloudAuthEnabled()) {
+                    syncFromCloudOnLogin(false);
+                }
+            });
+
             try {
                 const savedSession = localStorage.getItem(SESSION_USER_KEY);
                 if (savedSession) {
                     const parsedUser = JSON.parse(savedSession);
                     if (parsedUser && parsedUser.email) {
-                        completeUserSignIn(parsedUser);
+                        await completeUserSignIn(parsedUser);
                         return;
                     }
                 }
@@ -3654,3 +3938,4 @@ grant all on table public.hoppellog_users to anon, authenticated;</pre>
     </script>
 </body>
 </html>
+```
