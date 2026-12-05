@@ -280,13 +280,10 @@
                         <span class="text-xs text-stone-500 truncate block">Kleintier Gewichts- & Gesundheitsverwaltung</span>
                     </div>
                 </div>
-                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="flex items-center shrink-0">
                     <button type="button" onclick="toggleTheme()" title="Hell- / Dunkelmodus wechseln" class="p-2 rounded-xl text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition">
                         <i data-lucide="moon" class="w-4 h-4 theme-icon-moon"></i>
                         <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden"></i>
-                    </button>
-                    <button type="button" onclick="openLegalModal('imprint')" class="px-3 py-1.5 rounded-xl text-xs font-medium text-stone-500 hover:text-stone-800 transition">
-                        Impressum & Datenschutz
                     </button>
                 </div>
             </div>
@@ -420,9 +417,13 @@
             </div>
         </main>
 
-        <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center sm:text-left text-xs text-stone-400 border-t border-stone-200/60 flex flex-col sm:flex-row justify-between gap-2">
+        <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center sm:text-left text-xs text-stone-400 border-t border-stone-200/60 flex flex-col sm:flex-row items-center justify-between gap-2">
             <span>© HoppelLog – Kleintier Gewichts- & Gesundheitsverwaltung</span>
-            <span>Cloud-Synchronisation & JSON-Backup</span>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button type="button" onclick="openQuickStartModal()" class="hover:text-sage-700 transition">Kurzanleitung</button>
+                <button type="button" onclick="openLegalModal('imprint')" class="hover:text-sage-700 transition">Impressum</button>
+                <button type="button" onclick="openLegalModal('privacy')" class="hover:text-sage-700 transition">Datenschutz</button>
+            </div>
         </footer>
     </div>
 
@@ -855,7 +856,7 @@
     <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-400 border-t border-stone-200/60 mt-8">
         <div class="flex items-center gap-2">
             <span>HoppelLog • Kleintier Gewichts- & Gesundheitsverwaltung</span>
-            <span class="px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 border border-sage-200/70 font-medium text-[11px]">Web-App BETA v1.1</span>
+            <span class="px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 border border-sage-200/70 font-medium text-[11px]">Web-App v1.0.2</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-4">
             <button type="button" onclick="openCalendarModal()" class="hover:text-sage-700 transition">Kalender</button>
@@ -2010,29 +2011,36 @@ create table if not exists public.hoppellog_user_data (
             try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY); } catch (e) {}
             updateSettingsThemeUI(savedTheme);
 
-            const allSpecies = getAllAvailableSpecies();
-            const usedSpecies = new Set((appData.rabbits || []).map(r => r.species || 'Kaninchen'));
+            const activeSpeciesList = [...new Set((appData.rabbits || []).map(r => (r.species || 'Kaninchen').trim()).filter(Boolean))];
 
             if (listContainer) {
-                listContainer.innerHTML = allSpecies.map(sp => {
-                    const currentVal = getThresholdForSpecies(sp);
-                    const isUsed = usedSpecies.has(sp);
-                    return `
-                        <div class="p-3.5 flex items-center justify-between gap-3 bg-white">
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-semibold text-xs text-stone-800">${escapeHtml(sp)}</span>
-                                    ${isUsed ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-800">Im Bestand</span>' : ''}
-                                </div>
-                                <span class="text-[11px] text-stone-400">Warnung bei Gewichtsverlust oder Zielgewicht-Abweichung (±) ab diesem Wert</span>
-                            </div>
-                            <div class="relative w-28 shrink-0">
-                                <input type="number" step="0.1" min="0.5" max="50" data-species-threshold="${escapeHtml(sp)}" value="${currentVal}" class="w-full rounded-xl border border-stone-300 bg-stone-50/60 pl-3 pr-8 py-1.5 text-xs font-bold text-stone-800 focus:border-sage-500 focus:bg-white focus:outline-none">
-                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-stone-400">%</span>
-                            </div>
+                if (activeSpeciesList.length === 0) {
+                    listContainer.innerHTML = `
+                        <div class="p-4 text-xs text-stone-500 bg-white text-center">
+                            Noch keine Tiere angelegt. Sobald du ein Tier anlegst, erscheint hier automatisch der Gewichtsparameter für dessen Tierart.
                         </div>
                     `;
-                }).join('');
+                } else {
+                    listContainer.innerHTML = activeSpeciesList.map(sp => {
+                        const currentVal = getThresholdForSpecies(sp);
+                        const countForSpecies = (appData.rabbits || []).filter(r => (r.species || 'Kaninchen') === sp).length;
+                        return `
+                            <div class="p-3.5 flex items-center justify-between gap-3 bg-white">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-semibold text-xs text-stone-800">${escapeHtml(sp)}</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-800">${countForSpecies} ${countForSpecies === 1 ? 'Tier' : 'Tiere'}</span>
+                                    </div>
+                                    <span class="text-[11px] text-stone-400">Warnung bei Gewichtsverlust oder Zielgewicht-Abweichung (±) ab diesem Wert</span>
+                                </div>
+                                <div class="relative w-28 shrink-0">
+                                    <input type="number" step="0.1" min="0.5" max="50" data-species-threshold="${escapeHtml(sp)}" value="${currentVal}" class="w-full rounded-xl border border-stone-300 bg-stone-50/60 pl-3 pr-8 py-1.5 text-xs font-bold text-stone-800 focus:border-sage-500 focus:bg-white focus:outline-none">
+                                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-stone-400">%</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
             }
 
             modal.classList.remove('hidden');
@@ -2330,21 +2338,23 @@ create table if not exists public.hoppellog_user_data (
 
                 return `
                     <div class="rounded-2xl border border-stone-200/80 bg-stone-50/40 p-2.5 sm:p-3 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                             ${avatar}
                             <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="font-display font-bold text-xs sm:text-sm text-stone-800 truncate">${escapeHtml(rabbit.name)}</span>
-                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 hidden sm:inline">${escapeHtml(rabbit.species || 'Kaninchen')}</span>
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="font-display font-bold text-sm text-stone-800 break-words leading-snug">${escapeHtml(rabbit.name)}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 hidden sm:inline shrink-0">${escapeHtml(rabbit.species || 'Kaninchen')}</span>
                                 </div>
-                                <p class="text-[11px] text-stone-500 truncate">${subInfo}</p>
+                                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                                    <p class="text-[11px] text-stone-500">${subInfo}</p>
+                                    <span id="group-diff-badge-${rabbit.id}" class="text-[10px] sm:text-[11px] font-semibold text-stone-400"></span>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span id="group-diff-badge-${rabbit.id}" class="text-[10px] sm:text-[11px] font-semibold min-w-[66px] sm:min-w-[88px] text-right text-stone-400">–</span>
+                        <div class="shrink-0">
                             <div class="relative w-24 sm:w-28">
-                                <input type="number" min="10" max="15000" step="1" data-group-rabbit-id="${rabbit.id}" oninput="updateGroupWeighRowDiff('${rabbit.id}', this.value)" placeholder="${latest ? latest.weightGrams : 'g'}" class="w-full rounded-xl border border-stone-300 bg-white pl-2.5 pr-7 py-2 text-xs sm:text-sm font-bold text-stone-800 focus:border-sage-500 focus:outline-none">
+                                <input type="number" min="10" max="15000" step="1" data-group-rabbit-id="${rabbit.id}" oninput="updateGroupWeighRowDiff('${rabbit.id}', this.value)" placeholder="${latest ? latest.weightGrams : 'g'}" class="w-full rounded-xl border border-stone-300 bg-white pl-2.5 pr-7 py-2 text-sm font-bold text-stone-800 focus:border-sage-500 focus:outline-none">
                                 <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-stone-400">g</span>
                             </div>
                         </div>
@@ -2362,20 +2372,20 @@ create table if not exists public.hoppellog_user_data (
             const dateVal = document.getElementById('group-weigh-datetime')?.value || new Date().toISOString();
 
             if (!rabbit || isNaN(grams) || grams <= 0) {
-                badge.className = 'text-[10px] sm:text-[11px] font-semibold min-w-[66px] sm:min-w-[88px] text-right text-stone-400';
-                badge.textContent = '–';
+                badge.className = 'text-[10px] sm:text-[11px] font-semibold text-stone-400';
+                badge.textContent = '';
                 return;
             }
 
             const evalRes = evaluateWeightWarnings(rabbit, grams, new Date(dateVal).toISOString());
             if (!evalRes) {
-                badge.className = 'text-[10px] sm:text-[11px] font-semibold min-w-[66px] sm:min-w-[88px] text-right text-sage-700';
+                badge.className = 'inline-block text-[10px] sm:text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-sage-50 text-sage-700';
                 badge.textContent = 'Startwert';
                 return;
             }
 
             if (evalRes.isAlert) {
-                badge.className = 'text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 min-w-[66px] sm:min-w-[88px] text-center';
+                badge.className = 'inline-block text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800';
                 if (evalRes.isLossAlert) {
                     badge.textContent = `⚠️ ${evalRes.diffGrams}g (-${evalRes.lossPct}%)`;
                 } else {
@@ -2384,18 +2394,18 @@ create table if not exists public.hoppellog_user_data (
                 }
             } else if (evalRes.hasPrior) {
                 if (evalRes.diffGrams < 0) {
-                    badge.className = 'text-[10px] sm:text-[11px] font-semibold text-amber-700 min-w-[66px] sm:min-w-[88px] text-right';
+                    badge.className = 'inline-block text-[10px] sm:text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700';
                     badge.textContent = `${evalRes.diffGrams}g (-${evalRes.lossPct}%)`;
                 } else if (evalRes.diffGrams > 0) {
-                    badge.className = 'text-[10px] sm:text-[11px] font-semibold text-emerald-700 min-w-[66px] sm:min-w-[88px] text-right';
+                    badge.className = 'inline-block text-[10px] sm:text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700';
                     badge.textContent = `+${evalRes.diffGrams}g (+${evalRes.pctChange}%)`;
                 } else {
-                    badge.className = 'text-[10px] sm:text-[11px] font-semibold text-stone-500 min-w-[66px] sm:min-w-[88px] text-right';
+                    badge.className = 'inline-block text-[10px] sm:text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-600';
                     badge.textContent = '±0 g';
                 }
             } else if (evalRes.hasTarget) {
                 const sign = evalRes.targetDiffGrams > 0 ? '+' : '';
-                badge.className = 'text-[10px] sm:text-[11px] font-semibold text-sage-700 min-w-[66px] sm:min-w-[88px] text-right';
+                badge.className = 'inline-block text-[10px] sm:text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-sage-50 text-sage-700';
                 badge.textContent = `Ziel ${sign}${evalRes.targetDiffPct}%`;
             }
         }
@@ -4113,7 +4123,11 @@ create table if not exists public.hoppellog_user_data (
             subtitleEl.textContent = subParts.join(' • ') || 'Kleintier';
 
             if (rabbit.photoDataUrl) {
-                imgContainer.innerHTML = `<img src="${rabbit.photoDataUrl}" alt="${escapeHtml(rabbit.name)}" class="max-h-72 sm:max-h-80 w-auto max-w-full object-contain mx-auto rounded-2xl shadow-sm bg-white">`;
+                imgContainer.innerHTML = `
+                    <div id="pet-profile-photo-frame" class="w-full max-w-sm h-72 sm:h-80 mx-auto rounded-2xl overflow-hidden bg-white shadow-sm flex items-center justify-center">
+                        <img src="${rabbit.photoDataUrl}" alt="${escapeHtml(rabbit.name)}" onload="adjustPetProfileImageFit(this)" class="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-200">
+                    </div>
+                `;
             } else {
                 const bg = rabbit.color || '#5C8364';
                 imgContainer.innerHTML = `
@@ -4231,6 +4245,15 @@ create table if not exists public.hoppellog_user_data (
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             if (window.lucide) lucide.createIcons();
+        }
+
+        function adjustPetProfileImageFit(imgEl) {
+            if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+            if (imgEl.naturalHeight > imgEl.naturalWidth) {
+                imgEl.className = 'w-full h-full object-cover object-center scale-[1.03] transition-transform duration-200';
+            } else {
+                imgEl.className = 'max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-200';
+            }
         }
 
         function closePetProfileModal() {
@@ -5434,6 +5457,11 @@ create table if not exists public.hoppellog_user_data (
                     photoDataUrl: currentRabbitPhotoDataUrl
                 });
                 showToast(`${name} (${species}) wurde angelegt!`, 'success');
+            }
+
+            ensureAppSettings();
+            if (typeof appData.settings.speciesThresholds[species] !== 'number' || isNaN(appData.settings.speciesThresholds[species])) {
+                appData.settings.speciesThresholds[species] = getThresholdForSpecies(species);
             }
 
             closeRabbitModal();
